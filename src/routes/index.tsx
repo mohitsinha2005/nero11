@@ -95,6 +95,52 @@ const FEATURES = [
   },
 ];
 
+// The judging criteria and weights come from the hackathon brief.
+const CHECKLIST = [
+  {
+    weight: "Technical · 25%",
+    t: "At least three models and components",
+    d: "Three model tiers plus challenger, verifier, retrieval, math solver, code rules, live APIs, cache and guardrail.",
+    to: "/playground",
+    cta: "Run the presets",
+  },
+  {
+    weight: "Innovation · 20%",
+    t: "Dynamic routing",
+    d: "Every request builds its own graph and shows all seven pathway decisions.",
+    to: "/playground",
+    cta: "See a graph build",
+  },
+  {
+    weight: "Technical · 25%",
+    t: "Confidence and automatic escalation",
+    d: "Confidence is scored against a target; when it falls short the request climbs Mini → Mid → Pro.",
+    to: "/playground",
+    cta: "Trigger an escalation",
+  },
+  {
+    weight: "Impact · 20%",
+    t: "Cost, latency and measurable improvement",
+    d: "Adaptive versus fixed pipeline comparison, downloadable reports and a savings calculator.",
+    to: "/impact",
+    cta: "Open the calculator",
+  },
+  {
+    weight: "Bonus",
+    t: "Real hosted models",
+    d: "Hosted Llama models behind retries, a response cache and a daily spend cap.",
+    to: "/real",
+    cta: "Open real models",
+  },
+  {
+    weight: "Bonus",
+    t: "Security",
+    d: "Live redaction of personal data and secrets, and blocking of injection payloads.",
+    to: "/security",
+    cta: "Try the security demo",
+  },
+] as const;
+
 function Index() {
   const bench = useMemo(() => runBenchmark(), []);
   const speedup = (bench.fixedAvgMs / bench.adaptiveAvgMs).toFixed(2);
@@ -140,7 +186,7 @@ function Index() {
                 onClick={() => window.dispatchEvent(new Event("neuroroute:open-copilot"))}
                 className="rounded-full border border-primary/50 bg-primary/10 px-6 py-3 font-medium text-foreground backdrop-blur transition-colors hover:bg-primary/20"
               >
-                Free Voice Copilot · Ctrl+K
+                Neuro Copilot · Ctrl+K
               </button>
               <Link
                 to="/"
@@ -170,8 +216,8 @@ function Index() {
             aria-hidden
             className="relative mt-6 h-[400px] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-auto lg:w-[60%]"
           >
-            <ClientOnly fallback={null}>
-              <Suspense fallback={null}>
+            <ClientOnly fallback=<RoutingScene />>
+              <Suspense fallback=<RoutingScene />>
                 <NeuralScene />
               </Suspense>
             </ClientOnly>
@@ -243,8 +289,8 @@ function Index() {
                 <p className="absolute left-5 top-4 z-10 font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">
                   Live routing · packet speed = real latency
                 </p>
-                <ClientOnly fallback={null}>
-                  <Suspense fallback={null}>
+                <ClientOnly fallback=<RoutingScene />>
+                  <Suspense fallback=<RoutingScene />>
                     <RoutingScene />
                   </Suspense>
                 </ClientOnly>
@@ -389,6 +435,44 @@ function Index() {
               ))}
             </Reveal>
           </div>
+        </section>
+
+        {/* Judging checklist */}
+        <section id="checklist" className="mx-auto max-w-7xl px-5 py-24">
+          <Reveal>
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
+              Judging checklist
+            </p>
+            <h2 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight">
+              Every criterion, one click from a live demo.
+            </h2>
+          </Reveal>
+          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {CHECKLIST.map((c, i) => (
+              <Reveal key={c.t} delay={i * 70}>
+                <TiltCard className="rounded-2xl">
+                  <li className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
+                    <div className="flex items-center justify-between gap-3 font-mono text-xs">
+                      <span className="text-primary">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="rounded-full border border-border px-2.5 py-1 text-muted-foreground">
+                        {c.weight}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-lg font-semibold">{c.t}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                      {c.d}
+                    </p>
+                    <Link
+                      to={c.to}
+                      className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary transition-colors hover:text-foreground"
+                    >
+                      {c.cta} →
+                    </Link>
+                  </li>
+                </TiltCard>
+              </Reveal>
+            ))}
+          </ol>
         </section>
 
         {/* CTA */}

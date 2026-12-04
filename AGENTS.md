@@ -43,3 +43,4 @@ use the editor.
 - Cache keys include modality and document contents, and comparisons are labelled simulation estimates. Why: avoid cross-input cache collisions and misleading benchmark claims.
 - Before pushing: run `npm run lint`, `npm test` and `npx tsc --noEmit`. Cache, spend counter and usage stats are in server memory (reset on restart).
 - 3D scenes read their colours from CSS tokens through src/components/neuro/scene-colors.ts and follow the shared pause control (`neuroroute:motion` window event, set by AmbientBackground). Why: one palette and one motion switch for every scene.
+- Text inside 3D scenes uses src/components/neuro/SceneLabel.tsx (sprite text), never drei `<Html>`. Why: Html overlays threw a removeChild error when leaving the page.

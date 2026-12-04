@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { SceneLabel } from "./SceneLabel";
 import { glowTexture, tokenColor } from "./scene-colors";
 
 /**
@@ -77,54 +78,17 @@ function Label({
   children: string;
   strong?: boolean;
 }) {
-  // Drawn as a sprite (not DOM) so it stays inside the canvas and keeps a steady on-screen size.
-  const { size, viewport } = useThree();
-  const [label, setLabel] = useState<{ texture: THREE.CanvasTexture; aspect: number } | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    let texture: THREE.CanvasTexture | null = null;
-    const font = '600 30px "JetBrains Mono", ui-monospace, monospace';
-    const draw = () => {
-      if (cancelled) return;
-      const canvas = document.createElement("canvas");
-      const context = canvas.getContext("2d");
-      if (!context) return;
-      const text = children.toUpperCase();
-      const spaced = (c: CanvasRenderingContext2D) => {
-        c.font = font;
-        c.letterSpacing = "5px";
-      };
-      spaced(context);
-      canvas.width = Math.ceil(context.measureText(text).width) + 24;
-      canvas.height = 64;
-      spaced(context);
-      context.textBaseline = "middle";
-      context.fillStyle = "#fff";
-      context.fillText(text, 12, 34);
-      texture = new THREE.CanvasTexture(canvas);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      setLabel({ texture, aspect: canvas.width / canvas.height });
-    };
-    document.fonts.load(font).then(draw, draw);
-    return () => {
-      cancelled = true;
-      texture?.dispose();
-    };
-  }, [children]);
-  const compact = size.width < 560;
+  const compact = useThree((state) => state.size.width < 560);
   // Small screens keep only the main stage names so nothing overlaps.
-  if (!label || (compact && !strong)) return null;
-  const height = ((compact ? 18 : 24) * viewport.height) / size.height / LAYOUT.scale;
+  if (compact && !strong) return null;
   return (
-    <sprite position={position} scale={[height * label.aspect, height, 1]}>
-      <spriteMaterial
-        map={label.texture}
-        transparent
-        depthWrite={false}
-        depthTest={false}
-        opacity={strong ? 0.95 : 0.6}
-      />
-    </sprite>
+    <SceneLabel
+      text={children}
+      position={position}
+      px={compact ? 18 : 24}
+      parentScale={LAYOUT.scale}
+      opacity={strong ? 0.95 : 0.6}
+    />
   );
 }
 

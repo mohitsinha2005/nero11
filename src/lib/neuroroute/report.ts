@@ -133,7 +133,7 @@ export function createCopilotReport(
   const lastMeta = [...safe].reverse().find((m) => m.meta)?.meta;
   const userTurns = safe.filter((m) => m.role === "user").map((m) => m.content);
   const transcript = safe
-    .map((m) => `${m.role === "user" ? "User" : "Copilot"}: ${m.content}`)
+    .map((m) => `${m.role === "user" ? "User" : "Neuro Copilot"}: ${m.content}`)
     .join("\n\n");
   const stages = safe
     .filter((m) => m.role === "assistant" && m.meta)
@@ -153,10 +153,10 @@ export function createCopilotReport(
       ];
     });
   return {
-    title: "NeuroRoute — Free Voice Copilot Session Report",
+    title: "NeuroRoute — Neuro Copilot Session Report",
     createdAt,
     disclosure:
-      "Transcript exported from NeuroRoute Voice Copilot. All PII and secrets are redacted before saving. Local mode uses deterministic routing, built-in KB, and free public APIs; Cloud mode uses Groq metrics when configured.",
+      "Transcript exported from Neuro Copilot. All PII and secrets are redacted before saving. Local mode uses deterministic routing, built-in KB, and free public APIs; Cloud mode uses Groq metrics when configured.",
     query: userTurns.join(" | ") || "(empty session)",
     answer: transcript || "(no messages)",
     liveAnswer: "",

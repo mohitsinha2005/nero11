@@ -62,11 +62,21 @@ export function SiteHeader() {
         aria-label="Mobile navigation"
         className="flex gap-4 overflow-x-auto border-t border-border/40 px-5 py-2 font-mono text-xs sm:hidden"
       >
-        <Link to="/" className={link}>Home</Link>
-        <Link to="/real" className={link}>Real models</Link>
-        <Link to="/impact" className={link}>Impact</Link>
-        <Link to="/live" className={link}>Live APIs</Link>
-        <Link to="/security" className={link}>Security</Link>
+        <Link to="/" className={link}>
+          Home
+        </Link>
+        <Link to="/real" className={link}>
+          Real models
+        </Link>
+        <Link to="/impact" className={link}>
+          Impact
+        </Link>
+        <Link to="/live" className={link}>
+          Live APIs
+        </Link>
+        <Link to="/security" className={link}>
+          Security
+        </Link>
       </nav>
     </header>
   );

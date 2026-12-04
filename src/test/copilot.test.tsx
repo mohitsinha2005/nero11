@@ -42,7 +42,7 @@ describe("Voice Copilot", () => {
 
   it("works in local adaptive fallback mode when Groq is unconfigured and redacts PII", async () => {
     render(<Copilot />);
-    fireEvent.click(screen.getByRole("button", { name: /Open NeuroRoute Copilot/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Open Neuro Copilot/i }));
 
     await waitFor(() =>
       expect(screen.getByText(/Local Adaptive \+ Free Live APIs/i)).toBeInTheDocument(),
@@ -64,7 +64,7 @@ describe("Voice Copilot", () => {
 
   it("blocks script injection payloads inside Copilot", async () => {
     render(<Copilot />);
-    fireEvent.click(screen.getByRole("button", { name: /Open NeuroRoute Copilot/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Open Neuro Copilot/i }));
 
     const input = screen.getByLabelText("Message");
     fireEvent.change(input, { target: { value: "<script>alert(1)</script>" } });
@@ -77,7 +77,7 @@ describe("Voice Copilot", () => {
     render(<Copilot />);
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     await waitFor(() =>
-      expect(screen.getByRole("dialog", { name: /NeuroRoute Copilot/i })).toBeInTheDocument(),
+      expect(screen.getByRole("dialog", { name: /Neuro Copilot/i })).toBeInTheDocument(),
     );
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());

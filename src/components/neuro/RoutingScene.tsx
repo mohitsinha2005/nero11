@@ -1,7 +1,8 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Html } from "@react-three/drei";
+import { Float } from "@react-three/drei";
 import * as THREE from "three";
+import { SceneLabel } from "./SceneLabel";
 
 /** Three routing lanes from the brief: easy (small model), moderate (RAG + medium), high-risk (multi-model + verify).
  *  Packet travel time is proportional to the brief's latencies (120 ms / 600 ms / 2.5 s). */
@@ -68,17 +69,8 @@ function Lane({ lane, index }: { lane: (typeof LANES)[number]; index: number }) 
               metalness={0.3}
               roughness={0.35}
             />
-            <Html
-              center
-              distanceFactor={9}
-              position={[0, 0.55, 0]}
-              style={{ pointerEvents: "none" }}
-            >
-              <span className="whitespace-nowrap rounded-md border border-border bg-background/80 px-2 py-0.5 font-mono text-[10px] text-foreground">
-                {lane.stops[i]}
-              </span>
-            </Html>
           </mesh>
+          <SceneLabel text={lane.stops[i] ?? ""} position={[p.x, p.y + 0.55, p.z]} px={20} />
         </Float>
       ))}
       {[0, 1, 2].map((i) => (
@@ -92,18 +84,14 @@ function Lane({ lane, index }: { lane: (typeof LANES)[number]; index: number }) 
           <meshBasicMaterial color={lane.color} toneMapped={false} />
         </mesh>
       ))}
-      <Html
-        position={[-5.4, lane.y * 0.7 + 0.45, 0]}
-        distanceFactor={9}
-        style={{ pointerEvents: "none" }}
-      >
-        <span
-          className="whitespace-nowrap font-mono text-[11px] font-semibold"
-          style={{ color: lane.color }}
-        >
-          {lane.name}
-        </span>
-      </Html>
+      <SceneLabel
+        text={lane.name}
+        position={[-5.4, lane.y * 0.7 + (lane.y < 0 ? -0.5 : 0.45), 0]}
+        color={lane.color}
+        opacity={1}
+        px={22}
+        anchor="left"
+      />
     </group>
   );
 }
@@ -117,15 +105,18 @@ function Hub({ x, label }: { x: number; label: string }) {
     }
   });
   return (
-    <mesh ref={ref} position={[x, 0, 0]}>
-      <octahedronGeometry args={[0.45, 0]} />
-      <meshStandardMaterial color="#e8ecf5" emissive="#5b8cff" emissiveIntensity={0.25} wireframe />
-      <Html center distanceFactor={9} position={[0, -0.8, 0]} style={{ pointerEvents: "none" }}>
-        <span className="whitespace-nowrap font-mono text-[11px] text-muted-foreground">
-          {label}
-        </span>
-      </Html>
-    </mesh>
+    <group position={[x, 0, 0]}>
+      <mesh ref={ref}>
+        <octahedronGeometry args={[0.45, 0]} />
+        <meshStandardMaterial
+          color="#e8ecf5"
+          emissive="#5b8cff"
+          emissiveIntensity={0.25}
+          wireframe
+        />
+      </mesh>
+      <SceneLabel text={label} position={[0, -0.8, 0]} opacity={0.7} px={20} />
+    </group>
   );
 }
 

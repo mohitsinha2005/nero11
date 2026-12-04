@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, Copy, Download, FileCode2, FileJson, FileText, LoaderCircle, ShieldCheck } from "lucide-react";
+import {
+  Check,
+  Copy,
+  Download,
+  FileCode2,
+  FileJson,
+  FileText,
+  LoaderCircle,
+  ShieldCheck,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   createReport,
@@ -45,10 +54,7 @@ export function ReportActions({
     };
   }, [report]);
   function save(blob: Blob, extension: string) {
-    void deliverReport(
-      blob,
-      `neuroroute-result-${report.createdAt.slice(0, 10)}.${extension}`,
-    )
+    void deliverReport(blob, `neuroroute-result-${report.createdAt.slice(0, 10)}.${extension}`)
       .then(() => {
         setSavedNotice(`Saved .${extension}`);
         setTimeout(() => setSavedNotice(""), 2400);

@@ -282,7 +282,10 @@ export function Copilot() {
         const rep = createCopilotReport(safeMsgs, totals);
         const { buildReportPdf } = await import("@/lib/neuroroute/report-pdf");
         const blob = buildReportPdf(rep);
-        await deliverReport(blob, `neuroroute-copilot-${new Date().toISOString().slice(0, 10)}.pdf`);
+        await deliverReport(
+          blob,
+          `neuroroute-copilot-${new Date().toISOString().slice(0, 10)}.pdf`,
+        );
       } finally {
         setPdfBusy(false);
       }
@@ -305,7 +308,7 @@ export function Copilot() {
     const text = safeMsgs
       .map(
         (m) =>
-          `${m.role === "user" ? "You" : "Copilot"}: ${m.content}${m.meta ? `\n  [${m.meta.engine.toUpperCase()} · ${m.meta.tier} · ${m.meta.route.join(" > ")} · ${Math.round(m.meta.latencyMs)} ms · $${m.meta.costUsd.toFixed(6)}]` : ""}`,
+          `${m.role === "user" ? "You" : "Neuro Copilot"}: ${m.content}${m.meta ? `\n  [${m.meta.engine.toUpperCase()} · ${m.meta.tier} · ${m.meta.route.join(" > ")} · ${Math.round(m.meta.latencyMs)} ms · $${m.meta.costUsd.toFixed(6)}]` : ""}`,
       )
       .join("\n\n");
     void deliverReport(
@@ -328,14 +331,14 @@ export function Copilot() {
     return (
       <button
         type="button"
-        aria-label="Open NeuroRoute Copilot"
-        title="Free Voice Copilot (Ctrl+K)"
+        aria-label="Open Neuro Copilot"
+        title="Neuro Copilot (Ctrl+K)"
         aria-expanded={false}
         onClick={() => setOpen(true)}
         className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-gradient-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-glow transition-transform hover:scale-105"
       >
         <Sparkles className="size-4" />
-        <span>Copilot Free · Voice</span>
+        <span>Neuro Copilot</span>
       </button>
     );
   }
@@ -343,7 +346,7 @@ export function Copilot() {
   return (
     <div
       role="dialog"
-      aria-label="NeuroRoute Copilot"
+      aria-label="Neuro Copilot"
       onKeyDown={(e) => {
         if (e.key === "Escape") setOpen(false);
       }}
@@ -352,7 +355,7 @@ export function Copilot() {
       <header className="flex items-center justify-between gap-2 border-b border-border/80 bg-background/60 p-3.5">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <p className="truncate text-sm font-semibold">NeuroRoute Copilot</p>
+            <p className="truncate text-sm font-semibold">Neuro Copilot</p>
             <span className="rounded-full border border-success/40 bg-success/10 px-2 py-0.5 font-mono text-[10px] font-medium text-success">
               $0 FREE
             </span>
@@ -376,7 +379,7 @@ export function Copilot() {
           )}
           <button
             type="button"
-            aria-label="Close Copilot"
+            aria-label="Close Neuro Copilot"
             aria-expanded
             onClick={() => {
               stopSpeaking();
