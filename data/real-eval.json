@@ -1,0 +1,182 @@
+[
+ {
+  "query": "What is the capital of France?",
+  "gold": "Paris",
+  "category": "factual",
+  "id": "r00"
+ },
+ {
+  "query": "What is the capital of Japan?",
+  "gold": "Tokyo",
+  "category": "factual",
+  "id": "r01"
+ },
+ {
+  "query": "What is the capital of Canada?",
+  "gold": "Ottawa",
+  "category": "factual",
+  "id": "r02"
+ },
+ {
+  "query": "What is the chemical symbol for gold?",
+  "gold": "Au",
+  "category": "factual",
+  "id": "r03"
+ },
+ {
+  "query": "Which planet is known as the Red Planet?",
+  "gold": "Mars",
+  "category": "factual",
+  "id": "r04"
+ },
+ {
+  "query": "Who wrote Romeo and Juliet?",
+  "gold": "Shakespeare",
+  "category": "factual",
+  "id": "r05"
+ },
+ {
+  "query": "How many days are there in a leap year?",
+  "gold": "366",
+  "category": "factual",
+  "id": "r06"
+ },
+ {
+  "query": "What is the currency of Japan?",
+  "gold": "Yen",
+  "category": "factual",
+  "id": "r07"
+ },
+ {
+  "query": "What does CPU stand for?",
+  "gold": "central processing unit",
+  "category": "factual",
+  "id": "r08"
+ },
+ {
+  "query": "What does SQL stand for?",
+  "gold": "structured query language",
+  "category": "factual",
+  "id": "r09"
+ },
+ {
+  "query": "Compute 7511 * 82 + 7729.",
+  "gold": "623631",
+  "category": "arithmetic",
+  "id": "r10"
+ },
+ {
+  "query": "What is (8420 + 3211) * 86 - 289?",
+  "gold": "999977",
+  "category": "arithmetic",
+  "id": "r11"
+ },
+ {
+  "query": "Calculate 8487 * 71 - 3150 * 196.",
+  "gold": "-14823",
+  "category": "arithmetic",
+  "id": "r12"
+ },
+ {
+  "query": "Compute 7416 * 49 + 2423.",
+  "gold": "365807",
+  "category": "arithmetic",
+  "id": "r13"
+ },
+ {
+  "query": "What is (8925 + 786) * 99 - 709?",
+  "gold": "960680",
+  "category": "arithmetic",
+  "id": "r14"
+ },
+ {
+  "query": "Calculate 6590 * 68 - 2680 * 738.",
+  "gold": "-1529720",
+  "category": "arithmetic",
+  "id": "r15"
+ },
+ {
+  "query": "Compute 345 * 78 + 1134.",
+  "gold": "28044",
+  "category": "arithmetic",
+  "id": "r16"
+ },
+ {
+  "query": "What is (684 + 4063) * 35 - 714?",
+  "gold": "165431",
+  "category": "arithmetic",
+  "id": "r17"
+ },
+ {
+  "query": "A train travels 120 km at 60 km/h and then 180 km at 90 km/h. What is its average speed for the whole trip in km/h?",
+  "gold": "75",
+  "category": "reasoning",
+  "id": "r18"
+ },
+ {
+  "query": "A shop gives a 20% discount on a 2500 rupee item, then adds 18% GST on the discounted price. What is the final price in rupees?",
+  "gold": "2360",
+  "category": "reasoning",
+  "id": "r19"
+ },
+ {
+  "query": "If 5 machines make 5 widgets in 5 minutes, how many minutes do 100 machines need to make 100 widgets?",
+  "gold": "5",
+  "category": "reasoning",
+  "id": "r20"
+ },
+ {
+  "query": "A tank is filled by pipe A in 6 hours and by pipe B in 3 hours. Working together, how many hours do they need to fill the tank?",
+  "gold": "2",
+  "category": "reasoning",
+  "id": "r21"
+ },
+ {
+  "query": "The sum of three consecutive integers is 96. What is the largest of the three?",
+  "gold": "33",
+  "category": "reasoning",
+  "id": "r22"
+ },
+ {
+  "query": "8000 rupees is invested at 10% compound interest annually for 2 years. What is the amount after 2 years in rupees?",
+  "gold": "9680",
+  "category": "reasoning",
+  "id": "r23"
+ },
+ {
+  "query": "Rohan is twice as old as Sana. In 6 years the sum of their ages will be 48. How old is Rohan now?",
+  "gold": "24",
+  "category": "reasoning",
+  "id": "r24"
+ },
+ {
+  "query": "A rectangle's length is 3 times its width and its perimeter is 64 cm. What is its area in square cm?",
+  "gold": "192",
+  "category": "reasoning",
+  "id": "r25"
+ },
+ {
+  "query": "How many distinct 3-letter arrangements can be made from the letters A, B, C, D, E without repetition?",
+  "gold": "60",
+  "category": "reasoning",
+  "id": "r26"
+ },
+ {
+  "query": "The average of 5 numbers is 42. When one number is removed, the average of the remaining numbers is 40. What number was removed?",
+  "gold": "50",
+  "category": "reasoning",
+  "id": "r27"
+ },
+ {
+  "query": "Two numbers have a sum of 50 and a difference of 14. What is their product?",
+  "gold": "576",
+  "category": "reasoning",
+  "id": "r28"
+ },
+ {
+  "query": "How many minutes are there in 3 days, 5 hours and 20 minutes?",
+  "gold": "4640",
+  "category": "reasoning",
+  "id": "r29"
+ }
+]

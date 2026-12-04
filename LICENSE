@@ -1,0 +1,25 @@
+NeuroRoute Evaluation License
+Copyright (c) 2026 Mohit (GitHub: mohitsinha2005). All rights reserved.
+
+This license covers the original source code, documentation and assets written by the
+copyright holder in this repository (the "Software"). It does not cover third-party
+components, which stay under their own licenses (see NOTICE.md).
+
+1. Permitted
+   a) SpectoV organizers and appointed judges may view, download, build and run the
+      Software solely to evaluate this submission to SpectoV National Hackathon SNH'26.
+   b) SpectoV may use publicly shared project information (project name, description,
+      screenshots, demonstrations) for hackathon communication as set out in the
+      SNH'26 Official Rules.
+   c) Anyone may read the source code.
+
+2. Not permitted without prior written permission of the copyright holder
+   - copying substantial portions of the Software, or modifying or redistributing it
+   - publishing it, or a derivative, as another project, hackathon entry, product or service
+   - commercial use of any kind
+   - using the Software to train or fine-tune machine-learning models
+   - removing or altering this notice
+
+3. No warranty. The Software is provided "as is", without warranty of any kind.
+
+4. Permission requests: contact the copyright holder through the GitHub profile above.
