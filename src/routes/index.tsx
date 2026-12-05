@@ -1,13 +1,13 @@
 import { ClientOnly, Link, createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useMemo } from "react";
 import { AmbientBackground } from "@/components/neuro/AmbientBackground";
+import { PipelineDiagram } from "@/components/neuro/PipelineDiagram";
 import { IntroScreen } from "@/components/neuro/IntroScreen";
 import { SiteHeader } from "@/components/neuro/SiteHeader";
 import { Reveal } from "@/components/neuro/Reveal";
 import { TiltCard } from "@/components/neuro/TiltCard";
 import { runBenchmark } from "@/lib/neuroroute/engine";
 
-const NeuralScene = lazy(() => import("@/components/neuro/NeuralScene"));
 const RoutingScene = lazy(() => import("@/components/neuro/RoutingScene"));
 
 export const Route = createFileRoute("/")({
@@ -153,15 +153,13 @@ function Index() {
         <SiteHeader />
 
         {/* Hero */}
-        <section className="relative isolate overflow-hidden lg:min-h-[800px]">
-          <div className="absolute inset-0 -z-20 dot-grid opacity-40" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-b from-transparent to-background" />
-          <div className="pointer-events-none relative z-10 mx-auto flex max-w-7xl flex-col items-start px-5 pt-20 sm:pt-28 lg:pt-32">
+        <section className="relative isolate mx-auto max-w-7xl lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-12 lg:px-5 lg:py-24">
+          <div className="flex flex-col items-start px-5 pt-20 sm:pt-28 lg:px-0 lg:pt-0">
             <span className="animate-rise font-mono text-xs uppercase tracking-[0.3em] text-accent">
               Adaptive AI inference
             </span>
             <h1
-              className="animate-rise mt-5 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl lg:max-w-[560px] lg:text-6xl xl:text-7xl"
+              className="animate-rise mt-5 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl"
               style={{ animationDelay: "120ms" }}
             >
               Every request designs <span className="text-gradient">its own pathway.</span>
@@ -174,7 +172,7 @@ function Index() {
               picks the model, tools, retrieval and verification — and knows when to stop.
             </p>
             <div
-              className="animate-rise pointer-events-auto mt-9 flex flex-wrap gap-3"
+              className="animate-rise mt-9 flex flex-wrap gap-3"
               style={{ animationDelay: "360ms" }}
             >
               <Link
@@ -214,16 +212,8 @@ function Index() {
               ))}
             </dl>
           </div>
-          <div
-            aria-hidden
-            className="relative mt-6 h-[400px] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-auto lg:w-[60%]"
-          >
-            <ClientOnly fallback=<RoutingScene />>
-              <Suspense fallback=<RoutingScene />>
-                <NeuralScene />
-              </Suspense>
-            </ClientOnly>
-            <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-40 bg-linear-to-r from-background to-transparent lg:block" />
+          <div className="mx-auto mt-12 w-full max-w-xl px-5 pb-16 lg:mx-0 lg:mt-0 lg:max-w-none lg:px-0 lg:pb-0">
+            <PipelineDiagram />
           </div>
         </section>
 

@@ -1,9 +1,6 @@
-import { ClientOnly } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const AmbientScene = lazy(() => import("./AmbientScene"));
 
 export function AmbientBackground() {
   const [reduced, setReduced] = useState(false);
@@ -17,20 +14,16 @@ export function AmbientBackground() {
   }, []);
   const motion = !paused && !reduced;
   useEffect(() => {
-    // Other scenes (the hero graph) follow the same pause control.
+    // The animated scenes and diagrams follow the same pause control.
     document.documentElement.dataset["motion"] = motion ? "on" : "off";
     window.dispatchEvent(new CustomEvent("neuroroute:motion", { detail: motion }));
   }, [motion]);
   return (
     <>
-      <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-90">
+      {/* Quiet, still backdrop: a soft glow and a faint grid that fades out down the page. */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="aurora" />
-        <ClientOnly fallback={null}>
-          <Suspense fallback={null}>
-            <AmbientScene motion={motion} />
-          </Suspense>
-        </ClientOnly>
-        <div className="absolute inset-0 bg-linear-to-b from-background/10 via-background/10 to-background/50" />
+        <div className="backdrop-grid absolute inset-0" />
       </div>
       <Button
         type="button"
@@ -38,13 +31,13 @@ export function AmbientBackground() {
         size="icon"
         className="fixed bottom-4 left-4 z-40 bg-background/90"
         disabled={reduced}
-        aria-label={motion ? "Pause background motion" : "Resume background motion"}
+        aria-label={motion ? "Pause motion" : "Resume motion"}
         title={
           reduced
             ? "Reduced motion preference enabled"
             : motion
-              ? "Pause background motion"
-              : "Resume background motion"
+              ? "Pause motion"
+              : "Resume motion"
         }
         onClick={() => setPaused(!paused)}
       >
