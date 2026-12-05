@@ -22,7 +22,7 @@ import { liveAnswer } from "@/lib/live-apis";
 import { deliverReport } from "@/lib/neuroroute/report";
 import { RateLimiter, scanInput, type ScanResult } from "@/lib/neuroroute/security";
 import { PolicyOptimizer, type PolicySnapshot } from "@/lib/neuroroute/optimizer";
-import { REAL_WORLD_SCENARIOS } from "@/lib/neuroroute/scenarios";
+import { Playbooks } from "@/components/neuro/Playbooks";
 import type { KbDoc } from "@/lib/neuroroute/knowledge";
 import {
   pct,
@@ -94,10 +94,10 @@ const KIND_STYLE: Record<NodeKind, string> = {
 };
 
 const TIER_STYLE: Record<string, string> = {
-  EASY: "bg-success/15 text-success",
+  EASY: "bg-accent/15 text-accent",
   MODERATE: "bg-primary/15 text-primary",
-  HARD: "bg-warning/15 text-warning",
-  HIGH_RISK: "bg-destructive/15 text-destructive",
+  HARD: "bg-highlight/15 text-highlight",
+  HIGH_RISK: "bg-rose/15 text-rose",
 };
 
 function Playground() {
@@ -124,6 +124,7 @@ function Playground() {
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
   const [customDocs, setCustomDocs] = useState<KbDoc[]>([]);
   const [showKbForm, setShowKbForm] = useState(false);
+  const [playbookId, setPlaybookId] = useState<string | null>(null);
   const [kbTitle, setKbTitle] = useState("");
   const [kbContent, setKbContent] = useState("");
 
@@ -335,6 +336,7 @@ function Playground() {
                 size="sm"
                 disabled={running || readingFile}
                 onClick={() => {
+                  setPlaybookId(null);
                   setQuery(s.q);
                   setModality(s.m ?? "text");
                   setAttachment(null);
@@ -349,9 +351,15 @@ function Playground() {
 
           <section className="glass-panel mt-6 rounded-2xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
-                Real-world enterprise playbooks
-              </p>
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
+                  Real-world playbooks
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  One click runs a real business case. Each card shows the tier, time budget and
+                  confidence target the router plans for it.
+                </p>
+              </div>
               <Button
                 type="button"
                 size="sm"
@@ -363,35 +371,17 @@ function Playground() {
                 {showKbForm ? "Hide custom KB" : `Add custom KB (${customDocs.length})`}
               </Button>
             </div>
-            <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {REAL_WORLD_SCENARIOS.map((scItem) => (
-                <button
-                  key={scItem.id}
-                  type="button"
-                  disabled={running || readingFile}
-                  onClick={() => {
-                    setQuery(scItem.query);
-                    setModality(scItem.modality);
-                    setAttachment(null);
-                    submit(scItem.query, scItem.modality, null);
-                  }}
-                  className="rounded-xl border border-border bg-background/70 p-3 text-left transition-colors hover:border-primary/70 disabled:opacity-50"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-primary">
-                      {scItem.domain}
-                    </span>
-                    <span className="font-mono text-[10px] text-muted-foreground">
-                      {scItem.highlights[0]}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm font-medium text-foreground">{scItem.title}</p>
-                  <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
-                    {scItem.problemSummary}
-                  </p>
-                </button>
-              ))}
-            </div>
+            <Playbooks
+              disabled={running || readingFile}
+              activeId={playbookId}
+              onRun={(scenario) => {
+                setPlaybookId(scenario.id);
+                setQuery(scenario.query);
+                setModality(scenario.modality);
+                setAttachment(null);
+                submit(scenario.query, scenario.modality, null);
+              }}
+            />
             {showKbForm && (
               <div className="mt-4 space-y-2 border-t border-border pt-4">
                 <p className="text-xs text-muted-foreground">

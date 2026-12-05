@@ -3,7 +3,14 @@ import type { Modality } from "./engine";
 
 export interface RealWorldScenario {
   id: string;
-  domain: "Healthcare" | "FinOps" | "DevSecOps" | "Logistics" | "Legal & Risk";
+  domain:
+    | "Healthcare"
+    | "FinOps"
+    | "DevSecOps"
+    | "Logistics"
+    | "Legal & Risk"
+    | "Disaster Response"
+    | "ML Platform";
   title: string;
   problemSummary: string;
   query: string;
@@ -74,5 +81,25 @@ export const REAL_WORLD_SCENARIOS: RealWorldScenario[] = [
       "Audit an automated credit scoring model for GDPR compliance, legal liability, and Basel III stress test audit controls",
     modality: "text",
     highlights: ["Legal/Finance Risk", "Challenger + Pro", "Domain Policy Gate"],
+  },
+  {
+    id: "quake-response",
+    domain: "Disaster Response",
+    title: "Earthquake Field Team Briefing",
+    problemSummary:
+      "Answers from the live USGS feed of recent significant earthquakes instead of a model's memory, so the briefing is current.",
+    query: "List the latest earthquakes worldwide today for our field response teams",
+    modality: "text",
+    highlights: ["USGS Live Feed", "Grounded Data", "Zero-Key Lookup"],
+  },
+  {
+    id: "model-scouting",
+    domain: "ML Platform",
+    title: "Open Model Scouting",
+    problemSummary:
+      "Looks up the most downloaded open models on Hugging Face so a platform team picks from real usage, not a guess.",
+    query: "Which are the most downloaded AI models on Hugging Face right now?",
+    modality: "text",
+    highlights: ["Hugging Face API", "Live Rankings", "Zero-Key Lookup"],
   },
 ];

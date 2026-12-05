@@ -40,7 +40,7 @@ Tiers: small model (~120 ms), RAG + medium model (~600 ms), multiple models + ve
 - Confidence scoring with automatic escalation up a 3-model ladder
 - **Copilot** (floating panel on every page): talk or type; free browser speech-to-text and text-to-speech, answers from the adaptive router on free-tier Groq models, conversation memory (last 8 turns), hands-free Conversation mode, live data tools (weather, exchange rates, Wikipedia) so it never guesses real-time facts, a "Why this route" line, per-reply latency/cost and a session meter, chat export
 - **Self-optimizing policy** (`optimizer.ts`): thumbs up/down on playground results calibrates each tier's confidence target within safe bounds (stored in the browser, resettable)
-- **Real-world scenario playbooks** (`scenarios.ts`): five one-click cases (healthcare triage with PII masking, FinOps, DevSecOps, logistics, legal and risk)
+- **Real-world scenario playbooks** (`scenarios.ts`): eight one-click cases (healthcare triage with PII masking, FinOps, DevSecOps, logistics, legal and risk, disaster response, ML platform); each card shows the tier, time budget and confidence target the router plans
 - **Custom knowledge documents:** uploaded documents can be retrieved from alongside the built-in knowledge base
 - Live tools: weather, air quality, exchange rates, crypto prices, Wikipedia
 - **Real response cache:** a repeated adaptive request is answered from cache at zero cost (never used for comparison runs or follow-up turns)

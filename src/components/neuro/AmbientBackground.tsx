@@ -23,7 +23,8 @@ export function AmbientBackground() {
   }, [motion]);
   return (
     <>
-      <div aria-hidden className="pointer-events-none fixed inset-0 z-0 opacity-90">
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-90">
+        <div className="aurora" />
         <ClientOnly fallback={null}>
           <Suspense fallback={null}>
             <AmbientScene motion={motion} />

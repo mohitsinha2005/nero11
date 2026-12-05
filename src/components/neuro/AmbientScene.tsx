@@ -3,7 +3,13 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { glowTexture, tokenColor } from "./scene-colors";
 
-type Palette = { primary: THREE.Color; accent: THREE.Color; neutral: THREE.Color };
+type Palette = {
+  primary: THREE.Color;
+  accent: THREE.Color;
+  warm: THREE.Color;
+  rose: THREE.Color;
+  neutral: THREE.Color;
+};
 
 const NEURONS = 120;
 const CLUSTERS = 8;
@@ -73,19 +79,25 @@ function NeuralNetwork({
     });
     // Far neurons fade towards the background so the network has depth without fog.
     const depth = (z: number) => THREE.MathUtils.clamp(1 - (-z - 3) / 16, 0.25, 1);
+    // Each cluster has its own hue, so the network reads as several regions working together.
+    const hues = [palette.primary, palette.accent, palette.primary, palette.rose, palette.warm];
+    const hue = (i: number) => hues[(i % CLUSTERS) % hues.length] ?? palette.primary;
     const nodePos: number[] = [];
     const nodeCol: number[] = [];
     points.forEach((p, i) => {
-      const c = (i % 5 === 0 ? palette.accent : palette.primary).clone().multiplyScalar(depth(p.z));
+      const c = hue(i).clone().multiplyScalar(depth(p.z));
       nodePos.push(p.x, p.y, p.z);
       nodeCol.push(c.r, c.g, c.b);
     });
     const linePos: number[] = [];
     const lineCol: number[] = [];
     links.forEach(([a, b]) => {
-      [points[a], points[b]].forEach((p) => {
+      [a, b].forEach((index) => {
+        const p = points[index];
         if (!p) return;
-        const c = palette.primary.clone().multiplyScalar(depth(p.z) * 0.8);
+        const c = hue(index)
+          .clone()
+          .multiplyScalar(depth(p.z) * 0.8);
         linePos.push(p.x, p.y, p.z);
         lineCol.push(c.r, c.g, c.b);
       });
@@ -199,6 +211,8 @@ export default function AmbientScene({ motion = true }: { motion?: boolean }) {
     setPalette({
       primary: tokenColor("--scene-primary"),
       accent: tokenColor("--scene-accent"),
+      warm: tokenColor("--scene-warm"),
+      rose: tokenColor("--scene-rose"),
       neutral: tokenColor("--scene-neutral"),
     });
   }, []);

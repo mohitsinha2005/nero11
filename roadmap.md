@@ -8,3 +8,8 @@
 - [x] Rebuild the site background as a neural network and refine the colour palette.
 - [x] Add a skippable 5-second intro screen on the home page.
 - [x] Polish the playground look and animation.
+# Enter Neuro intro, richer colours, playbooks, judge check
+- [x] Replace the intro with a 3-second 3D "Enter Neuro" flight.
+- [x] Widen the palette beyond blue and colour the background network.
+- [x] Rebuild the playground's real-world playbooks.
+- [x] Final check of every page against the judges' list.

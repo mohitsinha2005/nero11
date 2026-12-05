@@ -14,6 +14,7 @@ type Palette = {
   accent: THREE.Color;
   neutral: THREE.Color;
   success: THREE.Color;
+  warm: THREE.Color;
 };
 type Tone = keyof Palette;
 
@@ -37,12 +38,12 @@ const TIERS: {
     label: "Mini · 1.5B",
     pos: V(1.7, 2.55, 0.7),
     r: 0.34,
-    tone: "success",
+    tone: "accent",
     packets: 14,
     period: 3.4,
   },
   { label: "Mid · 8B", pos: V(2.0, 0, 0), r: 0.52, tone: "primary", packets: 8, period: 5.6 },
-  { label: "Pro · 70B", pos: V(1.7, -2.75, -0.7), r: 0.8, tone: "accent", packets: 5, period: 9 },
+  { label: "Pro · 70B", pos: V(1.7, -2.75, -0.7), r: 0.8, tone: "warm", packets: 5, period: 9 },
 ];
 
 function bend(a: THREE.Vector3, b: THREE.Vector3, reach: number) {
@@ -429,6 +430,7 @@ export default function NeuralScene() {
       accent: tokenColor("--scene-accent"),
       neutral: tokenColor("--scene-neutral"),
       success: tokenColor("--success"),
+      warm: tokenColor("--scene-warm"),
     });
     setMotion(document.documentElement.dataset["motion"] !== "off");
     const update = (event: Event) => setMotion((event as CustomEvent<boolean>).detail);

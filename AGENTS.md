@@ -46,3 +46,6 @@ use the editor.
 - Text inside 3D scenes uses src/components/neuro/SceneLabel.tsx (sprite text), never drei `<Html>`. Why: Html overlays threw a removeChild error when leaving the page.
 - The home-page intro (src/components/neuro/IntroScreen.tsx) plays once per page load via a module flag, not browser storage. Why: reading storage before hydration would flash the intro or cause a hydration mismatch.
 - Playground panels use the `glass-panel` utility and the replay stepper in src/components/neuro/RouteProgress.tsx; new animations get a `prefers-reduced-motion` override in src/styles.css. Why: one panel style and one motion policy.
+- Tier colours are fixed across the app: EASY `accent`, MODERATE `primary`, HARD `highlight`, HIGH_RISK `rose`. Why: one colour language for cards, badges and scenes.
+- Playbook cards (src/components/neuro/Playbooks.tsx) show tier, budget and confidence target computed by `estimate()`, never hand-written. Why: the cards must not claim a route the engine does not take.
+- The intro flight (src/components/neuro/IntroScene.tsx) is lazy + ClientOnly and is not mounted under reduced motion. Why: three.js must not run during SSR, and the flight is pure motion.
