@@ -49,3 +49,4 @@ use the editor.
 - Tier colours are fixed across the app: EASY `accent`, MODERATE `primary`, HARD `highlight`, HIGH_RISK `rose`. Why: one colour language for cards, badges and scenes.
 - Playbook cards (src/components/neuro/Playbooks.tsx) show tier, budget and confidence target computed by `estimate()`, never hand-written. Why: the cards must not claim a route the engine does not take.
 - The intro flight (src/components/neuro/IntroScene.tsx) is lazy + ClientOnly and is not mounted under reduced motion. Why: three.js must not run during SSR, and the flight is pure motion.
+- Real-model ids, prices and per-model request extras (reasoning effort, token reserve for thinking) live only in `REAL_MODELS` in src/lib/neuroroute/real.ts. Why: Groq retires models, and reasoning models spend the output budget on thinking unless it is reserved.

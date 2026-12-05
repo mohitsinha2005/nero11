@@ -18,11 +18,27 @@ export interface RealModel {
   id: string;
   inPerM: number;
   outPerM: number;
+  /** Extra request fields this model needs, e.g. a low reasoning effort. */
+  extraBody?: Record<string, unknown>;
+  /** Tokens added to every budget for models that think before answering; thinking counts as output. */
+  reasoningReserve?: number;
 }
 /** USD per 1M tokens. Verify against Groq's current pricing before quoting cost numbers. */
 export const REAL_MODELS: Record<"small" | "large", RealModel> = {
-  small: { id: "llama-3.1-8b-instant", inPerM: 0.05, outPerM: 0.08 },
-  large: { id: "llama-3.3-70b-versatile", inPerM: 0.59, outPerM: 0.79 },
+  small: {
+    id: "openai/gpt-oss-20b",
+    inPerM: 0.075,
+    outPerM: 0.3,
+    extraBody: { reasoning_effort: "low" },
+    reasoningReserve: 400,
+  },
+  large: {
+    id: "openai/gpt-oss-120b",
+    inPerM: 0.15,
+    outPerM: 0.6,
+    extraBody: { reasoning_effort: "low" },
+    reasoningReserve: 600,
+  },
 };
 /** Retrieval score (engine.retrieve scale) above which a knowledge-base passage is used as context. Untuned. */
 export const RELEVANT_SCORE = 0.3;
@@ -102,7 +118,13 @@ export async function callModel(
       const res = await doFetch(url, {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${cfg.apiKey}` },
-        body: JSON.stringify({ model: model.id, messages, max_tokens: maxTokens, temperature }),
+        body: JSON.stringify({
+          model: model.id,
+          messages,
+          max_tokens: maxTokens + (model.reasoningReserve ?? 0),
+          temperature,
+          ...model.extraBody,
+        }),
         signal: ctrl.signal,
       });
       if (!res.ok) {

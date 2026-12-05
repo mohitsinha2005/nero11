@@ -129,7 +129,7 @@ const CHECKLIST = [
   {
     weight: "Bonus",
     t: "Real hosted models",
-    d: "Hosted Llama models behind retries, a response cache and a daily spend cap.",
+    d: "Hosted open models behind retries, a response cache and a daily spend cap.",
     to: "/real",
     cta: "Open real models",
   },

@@ -33,11 +33,7 @@ export function AmbientBackground() {
         disabled={reduced}
         aria-label={motion ? "Pause motion" : "Resume motion"}
         title={
-          reduced
-            ? "Reduced motion preference enabled"
-            : motion
-              ? "Pause motion"
-              : "Resume motion"
+          reduced ? "Reduced motion preference enabled" : motion ? "Pause motion" : "Resume motion"
         }
         onClick={() => setPaused(!paused)}
       >

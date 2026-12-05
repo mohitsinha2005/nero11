@@ -13,3 +13,7 @@
 - [x] Widen the palette beyond blue and colour the background network.
 - [x] Rebuild the playground's real-world playbooks.
 - [x] Final check of every page against the judges' list.
+# Clean look and real models
+- [x] Replace the 3D top scene and 3D background with a clean diagram and a still backdrop; calmer colours.
+- [x] Connect the Groq key and switch to models the key can use.
+- [ ] Run the real benchmark so the Real models and Impact pages show measured numbers (when the user wants it; uses the Groq free quota).

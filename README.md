@@ -122,7 +122,7 @@ Prototyped in Python (Flask, local knowledge base); re-architected for this subm
 ## Third-party disclosure
 TanStack Start, React 19, Vite, Tailwind CSS v4, Radix UI, lucide-react, three.js, @react-three/fiber, @react-three/drei, pdfjs-dist, jsPDF, Vitest, Testing Library.
 Public APIs (keyless, free): Open-Meteo (weather, air quality), ExchangeRate-API, Wikipedia REST, CoinGecko, Hacker News, OpenAlex (scientific papers), Free Dictionary API, USGS (earthquakes), Where the ISS at?, Hugging Face (model catalogue), Open Library (books).
-Hosted AI providers (optional free tier on `/real` and Copilot): Groq (`llama-3.1-8b-instant` / `llama-3.3-70b-versatile`), Google Gemini (`gemini-2.5-flash-lite` / `gemini-2.5-flash`), or OpenRouter (`:free` Llama tiers), subject to each provider's terms.
+Hosted AI providers (optional free tier on `/real` and Copilot): Groq (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`), Google Gemini (`gemini-2.5-flash-lite` / `gemini-2.5-flash`), or OpenRouter (`:free` Llama tiers), subject to each provider's terms.
 Browser Web Speech API (SpeechRecognition / speechSynthesis) for Copilot voice.
 Lovable AI gateway (`@lovable.dev/ai-gateway`) for the `/live` voice page only.
 Built with AI-assisted development (Lovable); I reviewed the code and can explain all logic.
