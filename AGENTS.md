@@ -35,7 +35,7 @@ use the editor.
 - Never present simulated figures as measured. Claims in the README come from docs/real-benchmark.md (measured) or are labelled simulation. Why: fabricated results are grounds for disqualification.
 - 3D hero scene (R3F) is React.lazy behind <ClientOnly>. Why: three.js must not run during SSR.
 - Tier routing rules are covered by src/test/neuroroute.test.ts; update it when thresholds change.
-- Live data tools live in src/lib/live-apis.ts and call only keyless, CORS-enabled public APIs (from the browser, and from the server in real mode) (Open-Meteo, ExchangeRate-API, Wikipedia, CoinGecko, Hacker News). Why: no backend or secrets needed; restcountries/frankfurter dropped because they redirect without CORS.
+- Live data tools live in src/lib/live-apis.ts and call only keyless, CORS-enabled public APIs (browser, and server in real mode); the `LiveTool` union in engine.ts is the single list of routable tools, and each new one needs a detection rule there plus a branch in `liveAnswer`. Why: no backend or secrets needed, and the type keeps router and tools in sync; restcountries/frankfurter/Nager.Date dropped (no CORS redirect / no India data).
 - Input security (redaction, payload blocking, rate limit) is pure TS in src/lib/neuroroute/security.ts, tested in src/test/security.test.ts; HTTP security headers are added in src/server.ts. Why: one shared layer for playground and /security demo.
 - Landing "Live routing" 3D scene (src/components/neuro/RoutingScene.tsx) is lazy + ClientOnly; lane packet periods mirror the brief's 120 ms / 600 ms / 2.5 s tiers. Why: visualises the required architecture directly.
 - Document extraction stays in browser-invoked dynamic imports; pure document helpers scan full extracted text and return source excerpts without executing uploaded code. Why: real document context without a server or unsafe execution.
@@ -44,3 +44,5 @@ use the editor.
 - Before pushing: run `npm run lint`, `npm test` and `npx tsc --noEmit`. Cache, spend counter and usage stats are in server memory (reset on restart).
 - 3D scenes read their colours from CSS tokens through src/components/neuro/scene-colors.ts and follow the shared pause control (`neuroroute:motion` window event, set by AmbientBackground). Why: one palette and one motion switch for every scene.
 - Text inside 3D scenes uses src/components/neuro/SceneLabel.tsx (sprite text), never drei `<Html>`. Why: Html overlays threw a removeChild error when leaving the page.
+- The home-page intro (src/components/neuro/IntroScreen.tsx) plays once per page load via a module flag, not browser storage. Why: reading storage before hydration would flash the intro or cause a hydration mismatch.
+- Playground panels use the `glass-panel` utility and the replay stepper in src/components/neuro/RouteProgress.tsx; new animations get a `prefers-reduced-motion` override in src/styles.css. Why: one panel style and one motion policy.

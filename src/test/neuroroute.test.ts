@@ -65,6 +65,14 @@ describe("NeuroRoute routing", () => {
     run("Who wrote Hamlet?", { cache });
     expect(run("Who wrote Hamlet?", { cache, strictness: 0.05 }).cacheHit).toBe(false);
   });
+  it("routes earthquake, space station, AI model and book requests to their live tools", () => {
+    expect(estimate("Any earthquakes in the last day?").liveTool).toBe("earthquakes");
+    expect(estimate("Where is the ISS right now?").liveTool).toBe("iss");
+    expect(estimate("Most downloaded Hugging Face models for llama").liveTool).toBe("ai_models");
+    expect(estimate("Find books about neural networks").liveTool).toBe("books");
+    expect(estimate("Book a table for two tonight").liveTool).toBeNull();
+    expect(estimate("What is the capital of France?").liveTool).toBeNull();
+  });
   it("routes air quality and crypto live tools and custom KB docs", () => {
     expect(estimate("What is the air quality in New Delhi?").liveTool).toBe("air_quality");
     expect(estimate("What is the Bitcoin crypto price today?").liveTool).toBe("crypto");

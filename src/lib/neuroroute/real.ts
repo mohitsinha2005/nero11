@@ -5,7 +5,14 @@
  */
 import { liveAnswer } from "../live-apis";
 import { routingText, type ChatTurn } from "./conversation";
-import { estimate, evaluateArithmetic, retrieve, type Assessment, type Tier } from "./engine";
+import {
+  estimate,
+  evaluateArithmetic,
+  retrieve,
+  type Assessment,
+  type LiveTool,
+  type Tier,
+} from "./engine";
 
 export interface RealModel {
   id: string;
@@ -29,10 +36,7 @@ export interface RealConfig {
   maxRetries?: number;
   sleep?: (ms: number) => Promise<void>;
   /** Live-data tool (weather, air quality, crypto, exchange rates, Wikipedia). Defaults to the public-API helpers; injectable for tests. */
-  liveImpl?: (
-    query: string,
-    tool: "weather" | "fx" | "web_fact" | "air_quality" | "crypto",
-  ) => Promise<string>;
+  liveImpl?: (query: string, tool: LiveTool) => Promise<string>;
 }
 
 export interface RunOptions {

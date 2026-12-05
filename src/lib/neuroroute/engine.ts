@@ -41,6 +41,20 @@ export interface NodeTrace extends NodeSpec {
   confidence?: number;
 }
 
+/** Free public data tools the router can call (implemented in src/lib/live-apis.ts). */
+export type LiveTool =
+  | "weather"
+  | "fx"
+  | "web_fact"
+  | "air_quality"
+  | "crypto"
+  | "research"
+  | "dictionary"
+  | "earthquakes"
+  | "iss"
+  | "ai_models"
+  | "books";
+
 export interface Assessment {
   tier: Tier;
   complexity: number;
@@ -53,7 +67,7 @@ export interface Assessment {
   needsCode: boolean;
   needsVision: boolean;
   needsAudio: boolean;
-  liveTool: "weather" | "fx" | "web_fact" | "air_quality" | "crypto" | null;
+  liveTool: LiveTool | null;
   injection: boolean;
   budgetMs: number;
   budgetUsd: number;
@@ -273,6 +287,17 @@ export function estimate(query: string, modality: Modality = "text"): Assessment
   if (/(air quality|\baqi\b|pm2\.5|pm10|pollution)/.test(lower)) liveTool = "air_quality";
   else if (/(weather|forecast|temperature in|humidity)/.test(lower)) liveTool = "weather";
   else if (/(bitcoin|ethereum|solana|crypto price)/.test(lower)) liveTool = "crypto";
+  else if (/(earthquake|seismic activity|\bquakes?\b)/.test(lower)) liveTool = "earthquakes";
+  else if (/(\biss\b|space station)/.test(lower)) liveTool = "iss";
+  else if (
+    /(hugging ?face|open[- ]source (ai |llm )?models?|most downloaded (ai |llm )?models?)/.test(
+      lower,
+    )
+  )
+    liveTool = "ai_models";
+  else if (/(books? (about|on|by)\b|open library)/.test(lower)) liveTool = "books";
+  else if (/(research papers?|scientific papers?|openalex)/.test(lower)) liveTool = "research";
+  else if (/(dictionary|definition of)/.test(lower)) liveTool = "dictionary";
   else if (
     /(exchange rate|fx rate|forex)/.test(lower) ||
     (query.toUpperCase().match(/\b(USD|EUR|GBP|INR|JPY|CAD|AUD)\b/g) ?? []).length >= 2
@@ -776,7 +801,7 @@ function compose(q: string, a: Assessment, passages: { doc: KbDoc }[], mathOut: 
   for (const p of passages) parts.push(`${p.doc.title}: ${p.doc.content}`);
   if (a.liveTool)
     parts.push(
-      `Live ${a.liveTool === "fx" ? "exchange-rate" : a.liveTool === "weather" ? "weather" : "fact"} data is fetched from a free public API and shown below.`,
+      `Live ${a.liveTool === "fx" ? "exchange-rate" : a.liveTool === "weather" ? "weather" : a.liveTool === "web_fact" || a.liveTool === "air_quality" || a.liveTool === "crypto" ? "fact" : a.liveTool.replace("_", " ")} data is fetched from a free public API and shown below.`,
     );
   if (parts.length === 0) parts.push(fact ? fact[1] : GENERIC_ANSWER);
   if (a.tier === "HIGH_RISK")

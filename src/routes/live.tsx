@@ -6,7 +6,12 @@ import { Reveal } from "@/components/neuro/Reveal";
 import {
   getAirQuality,
   aqiLabel,
+  compactNumber,
+  getAiModels,
+  getBooks,
   getCrypto,
+  getEarthquakes,
+  getIss,
   getDictionary,
   getFx,
   getHackerNews,
@@ -14,7 +19,11 @@ import {
   getWeather,
   getWiki,
   weatherLabel,
+  type AiModel,
+  type Book,
   type Coin,
+  type IssPosition,
+  type Quake,
   type AirQuality,
   type DictEntry,
   type Fx,
@@ -32,12 +41,12 @@ export const Route = createFileRoute("/live")({
       {
         name: "description",
         content:
-          "Real-world data tools NeuroRoute routes to: weather, exchange rates, Wikipedia, crypto, Hacker News, air quality, scientific research and dictionary — all free public APIs.",
+          "Real-world data tools NeuroRoute routes to: weather, exchange rates, Wikipedia, crypto, Hacker News, air quality, research papers, dictionary, earthquakes, the space station, AI models and books — all free public APIs.",
       },
       { property: "og:title", content: "NeuroRoute Live API tools" },
       {
         property: "og:description",
-        content: "Eight free real-world data tools wired into the router.",
+        content: "Twelve free real-world data tools wired into the router.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -146,6 +155,10 @@ function LivePage() {
   const [ct, goCt] = useAsync<AirQuality>();
   const [papers, goPapers] = useAsync<ResearchPaper[]>();
   const [dict, goDict] = useAsync<DictEntry>();
+  const [quakes, goQuakes] = useAsync<Quake[]>();
+  const [iss, goIss] = useAsync<IssPosition>();
+  const [models, goModels] = useAsync<AiModel[]>();
+  const [books, goBooks] = useAsync<Book[]>();
 
   useEffect(() => {
     goW(getWeather("New Delhi"));
@@ -156,8 +169,16 @@ function LivePage() {
     goCt(getAirQuality("New Delhi"));
     goPapers(getResearch("adaptive LLM inference routing"));
     goDict(getDictionary("inference"));
+    goQuakes(getEarthquakes());
+    goIss(getIss());
+    goModels(getAiModels("llama"));
+    goBooks(getBooks("neural networks"));
     const id = window.setInterval(() => goCoins(getCrypto()), 60000);
-    return () => clearInterval(id);
+    const issId = window.setInterval(() => goIss(getIss()), 15000);
+    return () => {
+      clearInterval(id);
+      clearInterval(issId);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -378,6 +399,117 @@ function LivePage() {
                 label="English word"
                 initial="inference"
                 onGo={(v) => goDict(getDictionary(v))}
+              />
+            </Reveal>
+
+            <Reveal className="flex h-full flex-col">
+              <Card title="Earthquakes" source="USGS" state={quakes}>
+                {quakes.data && (
+                  <ul className="space-y-2 text-xs">
+                    {quakes.data.map((q) => (
+                      <li key={q.id} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+                        <span
+                          className={
+                            q.mag >= 6 ? "font-mono text-destructive" : "font-mono text-warning"
+                          }
+                        >
+                          M{q.mag.toFixed(1)}
+                        </span>
+                        <a
+                          href={q.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="truncate hover:text-primary"
+                        >
+                          {q.place}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Card>
+              <p className="mt-3 font-mono text-[11px] text-muted-foreground">
+                Latest magnitude 4.5+ worldwide
+              </p>
+            </Reveal>
+
+            <Reveal className="flex h-full flex-col">
+              <Card title="Space station" source="Where the ISS at?" state={iss}>
+                {iss.data && (
+                  <div>
+                    <div className="text-2xl font-semibold">
+                      {iss.data.latitude.toFixed(2)}°, {iss.data.longitude.toFixed(2)}°
+                    </div>
+                    <p className="mt-1 text-muted-foreground">
+                      {Math.round(iss.data.altitudeKm)} km up · {iss.data.visibility}
+                    </p>
+                    <p className="mt-1 font-mono text-xs text-muted-foreground">
+                      {Math.round(iss.data.velocityKmh).toLocaleString()} km/h
+                    </p>
+                  </div>
+                )}
+              </Card>
+              <p className="mt-3 font-mono text-[11px] text-muted-foreground">
+                Refreshes every 15 s
+              </p>
+            </Reveal>
+
+            <Reveal className="flex h-full flex-col">
+              <Card title="AI models" source="Hugging Face" state={models}>
+                {models.data && (
+                  <ol className="space-y-2 text-xs">
+                    {models.data.map((m) => (
+                      <li key={m.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+                        <a
+                          href={`https://huggingface.co/${m.id}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="truncate hover:text-primary"
+                        >
+                          {m.id}
+                        </a>
+                        <span className="font-mono text-[11px] text-muted-foreground">
+                          {compactNumber(m.downloads)} ↓
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </Card>
+              <SearchBox
+                label="Model search"
+                initial="llama"
+                onGo={(v) => goModels(getAiModels(v))}
+              />
+            </Reveal>
+
+            <Reveal className="flex h-full flex-col">
+              <Card title="Books" source="Open Library" state={books}>
+                {books.data && (
+                  <ol className="space-y-2 text-xs">
+                    {books.data.map((b) => (
+                      <li key={b.key} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+                        <a
+                          href={b.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="truncate hover:text-primary"
+                        >
+                          {b.title}
+                          <span className="text-muted-foreground"> · {b.author}</span>
+                        </a>
+                        <span className="font-mono text-[11px] text-muted-foreground">
+                          {b.year ?? "—"}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </Card>
+              <SearchBox
+                label="Book topic"
+                initial="neural networks"
+                onGo={(v) => goBooks(getBooks(v))}
               />
             </Reveal>
           </div>

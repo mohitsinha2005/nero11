@@ -74,45 +74,45 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.13 0.008 265);
+  --background: oklch(0.12 0.02 265);
   --foreground: oklch(0.96 0.005 265);
-  --card: oklch(0.17 0.01 265);
+  --card: oklch(0.165 0.022 265);
   --card-foreground: oklch(0.96 0.005 265);
-  --popover: oklch(0.17 0.01 265);
+  --popover: oklch(0.165 0.022 265);
   --popover-foreground: oklch(0.96 0.005 265);
-  --primary: oklch(0.66 0.19 258);
+  --primary: oklch(0.67 0.17 266);
   --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.22 0.012 265);
+  --secondary: oklch(0.22 0.024 265);
   --secondary-foreground: oklch(0.96 0.005 265);
-  --muted: oklch(0.2 0.01 265);
-  --muted-foreground: oklch(0.68 0.015 265);
-  --accent: oklch(0.67 0.2 35);
-  --accent-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.2 0.02 265);
+  --muted-foreground: oklch(0.72 0.025 262);
+  --accent: oklch(0.82 0.115 200);
+  --accent-foreground: oklch(0.16 0.03 265);
   --success: oklch(0.74 0.16 155);
   --warning: oklch(0.8 0.15 80);
   --destructive: oklch(0.63 0.22 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.28 0.012 265);
-  --input: oklch(0.28 0.012 265);
-  --ring: oklch(0.66 0.19 258);
-  --chart-1: oklch(0.66 0.19 258);
-  --chart-2: oklch(0.67 0.2 35);
+  --border: oklch(0.29 0.03 265);
+  --input: oklch(0.29 0.03 265);
+  --ring: oklch(0.67 0.17 266);
+  --chart-1: oklch(0.67 0.17 266);
+  --chart-2: oklch(0.82 0.115 200);
   --chart-3: oklch(0.74 0.16 155);
   --chart-4: oklch(0.8 0.15 80);
   --chart-5: oklch(0.6 0.2 300);
   --sidebar: oklch(0.15 0.01 265);
   --sidebar-foreground: oklch(0.96 0.005 265);
-  --sidebar-primary: oklch(0.66 0.19 258);
+  --sidebar-primary: oklch(0.67 0.17 266);
   --sidebar-primary-foreground: oklch(0.98 0 0);
   --sidebar-accent: oklch(0.22 0.012 265);
   --sidebar-accent-foreground: oklch(0.96 0.005 265);
   --sidebar-border: oklch(0.28 0.012 265);
-  --sidebar-ring: oklch(0.66 0.19 258);
+  --sidebar-ring: oklch(0.67 0.17 266);
   --gradient-primary: linear-gradient(120deg, var(--primary), var(--accent));
   --shadow-glow: 0 20px 60px -20px color-mix(in oklab, var(--primary) 55%, transparent);
-  --scene-primary: oklch(0.72 0.15 245);
-  --scene-accent: oklch(0.76 0.16 40);
-  --scene-neutral: oklch(0.85 0.04 220);
+  --scene-primary: oklch(0.7 0.15 264);
+  --scene-accent: oklch(0.86 0.11 198);
+  --scene-neutral: oklch(0.88 0.03 250);
   --report-ink: oklch(0.25 0.02 265);
   --report-muted: oklch(0.49 0.02 265);
 }
@@ -138,6 +138,18 @@
 }
 @utility bg-gradient-primary {
   background-image: var(--gradient-primary);
+}
+@utility glass-panel {
+  border: 1px solid color-mix(in oklab, var(--foreground) 11%, transparent);
+  background-image: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--card) 92%, transparent),
+    color-mix(in oklab, var(--card) 70%, transparent)
+  );
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 28px 60px -36px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 @utility shadow-glow {
   box-shadow: var(--shadow-glow);
@@ -165,6 +177,109 @@
   100% {
     box-shadow: 0 0 0 14px transparent;
   }
+}
+@keyframes node-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes border-sweep {
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-ring {
+  from {
+    opacity: 0.55;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes intro-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.node-pop {
+  animation: node-pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.bar-grow {
+  transform-origin: left;
+  animation: bar-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* Thin animated line along the top edge of a panel while a request is being routed. */
+.routing-edge {
+  position: relative;
+}
+.routing-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0 1.25rem auto 1.25rem;
+  height: 2px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--primary), var(--accent), transparent);
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.routing-edge[data-routing="true"]::before {
+  opacity: 1;
+  animation: border-sweep 1.4s linear infinite;
+}
+.intro-screen {
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s;
+}
+.intro-screen[data-leaving="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+.intro-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 1.5s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+.intro-in {
+  animation: intro-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.intro-ring {
+  animation: intro-ring 2.6s ease-out infinite;
+}
+.intro-progress {
+  transform-origin: left;
+  animation: intro-progress var(--intro-ms, 5000ms) linear both;
 }
 .reveal {
   opacity: 0;
@@ -237,6 +352,20 @@
   }
   .voice-wave span {
     animation: none;
+  }
+  .node-pop,
+  .bar-grow,
+  .intro-in,
+  .intro-ring,
+  .routing-edge[data-routing="true"]::before {
+    animation: none;
+  }
+  .intro-ring {
+    opacity: 0;
+  }
+  .intro-draw {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
 

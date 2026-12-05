@@ -178,8 +178,8 @@ function RealPage() {
             <span>
               Real-model mode is not configured on this server. Set any free tier key (
               <code>GROQ_API_KEY</code>, <code>GEMINI_API_KEY</code>, or{" "}
-              <code>OPENROUTER_API_KEY</code>) in <code>.env</code> or Netlify Environment
-              Variables to run live hosted models here.
+              <code>OPENROUTER_API_KEY</code>) in <code>.env</code> or Netlify Environment Variables
+              to run live hosted models here.
             </span>
             <div className="flex gap-2 font-mono text-xs">
               <Link

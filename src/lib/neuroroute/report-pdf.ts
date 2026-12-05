@@ -71,7 +71,11 @@ export function buildReportPdf(report: ResultReport): Blob {
     pdf.setPage(i);
     pdf.setFontSize(8);
     pdf.setTextColor(...muted);
-    pdf.text("Copyright (c) 2026 Mohit (mohitsinha2005) - Evaluation Only / Not a factual guarantee", 18, 287);
+    pdf.text(
+      "Copyright (c) 2026 Mohit (mohitsinha2005) - Evaluation Only / Not a factual guarantee",
+      18,
+      287,
+    );
     pdf.text(`${i} / ${pages}`, 192, 287, { align: "right" });
   }
   pdf.setProperties({

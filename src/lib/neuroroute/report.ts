@@ -358,7 +358,13 @@ export function reportMarkdown(report: ResultReport): string {
       `- **${check.model}**: ${(check.confidence * 100).toFixed(1)}% / ${(check.threshold * 100).toFixed(1)}% target (${check.passed ? "PASS" : "ESCALATE"})`,
     );
   });
-  lines.push("", "---", `*${report.disclosure}*`, "", "*Copyright (c) 2026 Mohit (mohitsinha2005) — Evaluation Only (see LICENSE).*");
+  lines.push(
+    "",
+    "---",
+    `*${report.disclosure}*`,
+    "",
+    "*Copyright (c) 2026 Mohit (mohitsinha2005) — Evaluation Only (see LICENSE).*",
+  );
   return lines.join("\n");
 }
 

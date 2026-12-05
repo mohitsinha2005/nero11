@@ -1,6 +1,7 @@
 import { ClientOnly, Link, createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useMemo } from "react";
 import { AmbientBackground } from "@/components/neuro/AmbientBackground";
+import { IntroScreen } from "@/components/neuro/IntroScreen";
 import { SiteHeader } from "@/components/neuro/SiteHeader";
 import { Reveal } from "@/components/neuro/Reveal";
 import { TiltCard } from "@/components/neuro/TiltCard";
@@ -146,6 +147,7 @@ function Index() {
   const speedup = (bench.fixedAvgMs / bench.adaptiveAvgMs).toFixed(2);
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
+      <IntroScreen />
       <AmbientBackground />
       <div className="relative z-10">
         <SiteHeader />

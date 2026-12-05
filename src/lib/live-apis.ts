@@ -1,3 +1,5 @@
+import type { LiveTool } from "./neuroroute/engine";
+
 /** Free, keyless public APIs called from the browser (all CORS-enabled). */
 async function getJson<T>(url: string, ms = 8000): Promise<T> {
   const ctl = new AbortController();
@@ -197,7 +199,13 @@ export interface ResearchPaper {
 }
 export async function getResearch(topic: string, n = 4): Promise<ResearchPaper[]> {
   const d = await getJson<{
-    results?: { id: string; title?: string; publication_year?: number; cited_by_count?: number; doi?: string }[];
+    results?: {
+      id: string;
+      title?: string;
+      publication_year?: number;
+      cited_by_count?: number;
+      doi?: string;
+    }[];
   }>(
     `https://api.openalex.org/works?search=${encodeURIComponent(topic)}&per-page=${n}&select=id,title,publication_year,cited_by_count,doi`,
   );
@@ -245,11 +253,155 @@ export async function getDictionary(word: string): Promise<DictEntry> {
   return out;
 }
 
+export interface Quake {
+  id: string;
+  mag: number;
+  place: string;
+  time: number;
+  url: string;
+}
+export async function getEarthquakes(n = 4, minMagnitude = 4.5): Promise<Quake[]> {
+  const d = await getJson<{
+    features?: {
+      id: string;
+      properties: { mag: number | null; place: string | null; time: number; url: string };
+    }[];
+  }>(
+    `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&orderby=time&limit=${n}&minmagnitude=${minMagnitude}`,
+  );
+  const items = d.features ?? [];
+  if (!items.length) throw new Error("No recent earthquakes reported");
+  return items.map((f) => ({
+    id: f.id,
+    mag: f.properties.mag ?? 0,
+    place: f.properties.place ?? "Unknown location",
+    time: f.properties.time,
+    url: f.properties.url,
+  }));
+}
+
+export interface IssPosition {
+  latitude: number;
+  longitude: number;
+  altitudeKm: number;
+  velocityKmh: number;
+  visibility: string;
+}
+export async function getIss(): Promise<IssPosition> {
+  const d = await getJson<{
+    latitude: number;
+    longitude: number;
+    altitude: number;
+    velocity: number;
+    visibility: string;
+  }>("https://api.wheretheiss.at/v1/satellites/25544");
+  return {
+    latitude: d.latitude,
+    longitude: d.longitude,
+    altitudeKm: d.altitude,
+    velocityKmh: d.velocity,
+    visibility: d.visibility,
+  };
+}
+
+export interface AiModel {
+  id: string;
+  downloads: number;
+  likes: number;
+  task: string;
+}
+export async function getAiModels(search: string, n = 4): Promise<AiModel[]> {
+  const d = await getJson<
+    { id: string; downloads?: number; likes?: number; pipeline_tag?: string }[]
+  >(
+    `https://huggingface.co/api/models?sort=downloads&direction=-1&limit=${n}&search=${encodeURIComponent(search)}`,
+  );
+  if (!d.length) throw new Error(`No models found for "${search}"`);
+  return d.map((m) => ({
+    id: m.id,
+    downloads: m.downloads ?? 0,
+    likes: m.likes ?? 0,
+    task: m.pipeline_tag ?? "model",
+  }));
+}
+
+export interface Book {
+  key: string;
+  title: string;
+  author: string;
+  year: number | null;
+  url: string;
+}
+export async function getBooks(topic: string, n = 4): Promise<Book[]> {
+  const d = await getJson<{
+    docs?: { key: string; title?: string; author_name?: string[]; first_publish_year?: number }[];
+  }>(
+    `https://openlibrary.org/search.json?limit=${n}&fields=key,title,author_name,first_publish_year&q=${encodeURIComponent(topic)}`,
+  );
+  const items = d.docs ?? [];
+  if (!items.length) throw new Error(`No books found for "${topic}"`);
+  return items.map((b) => ({
+    key: b.key,
+    title: b.title ?? "Untitled",
+    author: b.author_name?.[0] ?? "Unknown author",
+    year: b.first_publish_year ?? null,
+    url: `https://openlibrary.org${b.key}`,
+  }));
+}
+
+export const compactNumber = (n: number) =>
+  n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : String(n);
+
+/** Strips request filler so only the search topic is sent to a lookup API. */
+const topicOf = (query: string, filler: RegExp, fallback: string) =>
+  query
+    .replace(filler, " ")
+    .replace(/[?.!]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim() || fallback;
+
 /** Pull a live answer for a playground query when the engine flagged a live tool. */
-export async function liveAnswer(
-  query: string,
-  tool: "weather" | "fx" | "web_fact" | "air_quality" | "crypto" | "research" | "dictionary",
-): Promise<string> {
+export async function liveAnswer(query: string, tool: LiveTool): Promise<string> {
+  if (tool === "earthquakes") {
+    const quakes = await getEarthquakes(3);
+    return (
+      "Live (USGS): latest M4.5+ earthquakes — " +
+      quakes
+        .map(
+          (q) =>
+            `M${q.mag.toFixed(1)} ${q.place} (${new Date(q.time).toUTCString().slice(5, 22)} UTC)`,
+        )
+        .join(" · ")
+    );
+  }
+  if (tool === "iss") {
+    const iss = await getIss();
+    return `Live (Where the ISS at?): the station is over ${iss.latitude.toFixed(2)}°, ${iss.longitude.toFixed(2)}° at ${Math.round(iss.altitudeKm)} km, moving ${Math.round(iss.velocityKmh).toLocaleString()} km/h (${iss.visibility}).`;
+  }
+  if (tool === "ai_models") {
+    const topic = topicOf(
+      query,
+      /\b(hugging ?face|open[- ]source|most|downloaded|popular|top|best|models?|ai|llm|which|what|are|is|the|on|for|show|me|list|find)\b/gi,
+      "llama",
+    );
+    const models = await getAiModels(topic, 3);
+    return (
+      `Live (Hugging Face, most downloaded for "${topic}"): ` +
+      models.map((m) => `${m.id} — ${compactNumber(m.downloads)} downloads`).join(" · ")
+    );
+  }
+  if (tool === "books") {
+    const topic = topicOf(
+      query,
+      /\b(open library|books?|about|on|by|find|recommend|show|me|some|good|the|what|are|is|list)\b/gi,
+      "artificial intelligence",
+    );
+    const books = await getBooks(topic, 3);
+    return (
+      `Live (Open Library, "${topic}"): ` +
+      books.map((b) => `"${b.title}" by ${b.author}${b.year ? ` (${b.year})` : ""}`).join(" · ")
+    );
+  }
   if (tool === "weather") {
     const m = query.match(/\b(?:in|at|for)\s+([A-Za-z][A-Za-z .'-]{1,40})/i);
     const city =
@@ -297,7 +449,14 @@ export async function liveAnswer(
     );
   }
   if (tool === "research") {
-    const papers = await getResearch(query, 2);
+    const papers = await getResearch(
+      topicOf(
+        query,
+        /\b(research|scientific|papers?|openalex|find|show|me|on|about|the|latest)\b/gi,
+        query,
+      ),
+      2,
+    );
     return (
       "Live (OpenAlex Research): " +
       papers.map((p) => `"${p.title}" (${p.year ?? "n.d."}, ${p.citedBy} citations)`).join(" · ")
