@@ -65,6 +65,30 @@ function setup(script: (Response | Error)[]) {
 }
 
 describe("callModel reliability", () => {
+
+  it("asks again in JSON mode when the provider rejects a tool-shaped reply", async () => {
+    const bodies: Record<string, unknown>[] = [];
+    const fetchImpl = vi.fn(async (_url: unknown, init?: RequestInit) => {
+      bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+      if (bodies.length === 1)
+        return new Response(JSON.stringify({ error: { code: "tool_use_failed" } }), { status: 400 });
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { content: '{"answer":"ok","confidence":0.9}' } }],
+          usage: { prompt_tokens: 10, completion_tokens: 5 },
+        }),
+        { status: 200 },
+      );
+    });
+    const out = await callModel("small", [{ role: "user", content: "hi" }], 50, {
+      apiKey: "k",
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+      sleep: async () => {},
+    });
+    expect(out.attempts).toBe(2);
+    expect(bodies[0]?.["response_format"]).toBeUndefined();
+    expect(bodies[1]?.["response_format"]).toEqual({ type: "json_object" });
+  });
   it("retries 429 honoring retry-after, then succeeds", async () => {
     const { cfg, sleeps, calls } = setup([
       new Response("", { status: 429, headers: { "retry-after": "2" } }),

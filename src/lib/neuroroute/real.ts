@@ -110,6 +110,7 @@ export async function callModel(
   const timeoutMs = cfg.timeoutMs ?? 30_000;
   const sleep = cfg.sleep ?? defaultSleep;
   let last: unknown;
+  let jsonMode = false;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -124,10 +125,19 @@ export async function callModel(
           max_tokens: maxTokens + (model.reasoningReserve ?? 0),
           temperature,
           ...model.extraBody,
+          ...(jsonMode ? { response_format: { type: "json_object" } } : {}),
         }),
         signal: ctrl.signal,
       });
       if (!res.ok) {
+        // Some models answer in a tool-call shape, which the provider rejects; ask again in JSON mode.
+        if (res.status === 400 && !jsonMode) {
+          const detail = await res.text().catch(() => "");
+          if (detail.includes("tool_use_failed")) {
+            jsonMode = true;
+            throw new ModelError("Provider rejected a tool-shaped reply", 400, true, 0);
+          }
+        }
         throw new ModelError(
           `Provider returned HTTP ${res.status}`,
           res.status,
