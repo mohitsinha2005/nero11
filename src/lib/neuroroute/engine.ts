@@ -53,7 +53,19 @@ export type LiveTool =
   | "earthquakes"
   | "iss"
   | "ai_models"
-  | "books";
+  | "books"
+  | "forecast"
+  | "sun"
+  | "time"
+  | "github"
+  | "npm"
+  | "pincode"
+  | "recipe"
+  | "space_news"
+  | "joke"
+  | "quote"
+  | "on_this_day"
+  | "synonyms";
 
 export interface Assessment {
   tier: Tier;
@@ -285,7 +297,22 @@ export function estimate(query: string, modality: Modality = "text"): Assessment
 
   let liveTool: Assessment["liveTool"] = null;
   if (/(air quality|\baqi\b|pm2\.5|pm10|pollution)/.test(lower)) liveTool = "air_quality";
-  else if (/(weather|forecast|temperature in|humidity)/.test(lower)) liveTool = "weather";
+  else if (/(sunrise|sunset|daylight hours|golden hour)/.test(lower)) liveTool = "sun";
+  else if (
+    /(\bforecast\b|weather (tomorrow|this week|next)|next (3|three|few) days|will it rain)/.test(
+      lower,
+    )
+  )
+    liveTool = "forecast";
+  else if (/(weather|temperature in|humidity)/.test(lower)) liveTool = "weather";
+  else if (
+    /(what time is it in|what(?:'s| is) the (?:local |current )?time in|(?:local|current) time (?:in|at)|time ?zone (?:of|in|for))/.test(
+      lower,
+    )
+  )
+    liveTool = "time";
+  else if (/\b(pin ?code|postal code|post office)\b/.test(lower) && /\b[1-9]\d{5}\b/.test(lower))
+    liveTool = "pincode";
   else if (/(bitcoin|ethereum|solana|crypto price)/.test(lower)) liveTool = "crypto";
   else if (/(earthquake|seismic activity|\bquakes?\b)/.test(lower)) liveTool = "earthquakes";
   else if (/(\biss\b|space station)/.test(lower)) liveTool = "iss";
@@ -295,6 +322,35 @@ export function estimate(query: string, modality: Modality = "text"): Assessment
     )
   )
     liveTool = "ai_models";
+  else if (
+    /(\bgithub\b|\brepos(itories)? (about|for|on)\b|open[- ]source (repos?|projects?) (about|for|on))/.test(
+      lower,
+    )
+  )
+    liveTool = "github";
+  else if (/(\bnpm (package|module|version|info)\b|\bon npm\b|\bnpm registry\b)/.test(lower))
+    liveTool = "npm";
+  else if (/(\brecipes?\b|\bhow (do i |to )cook\b)/.test(lower)) liveTool = "recipe";
+  else if (
+    /(space ?(flight)? news|rocket launch news|nasa news|latest (space|rocket) )/.test(lower)
+  )
+    liveTool = "space_news";
+  else if (
+    /(\b(tell|share) (me )?a joke\b|\bdad jokes?\b|\bmake me laugh\b|\bsomething funny\b)/.test(
+      lower,
+    )
+  )
+    liveTool = "joke";
+  else if (
+    /(\b(inspirational|motivational|famous|random|daily) quotes?\b|\bquote of the day\b|\b(give|tell|share) me a quote\b|\bmotivate me\b|\binspire me\b)/.test(
+      lower,
+    )
+  )
+    liveTool = "quote";
+  else if (/(on this day|this day in history|today in history)/.test(lower))
+    liveTool = "on_this_day";
+  else if (/(synonyms? (of|for)|antonyms? (of|for)|another word for|opposite of)/.test(lower))
+    liveTool = "synonyms";
   else if (/(books? (about|on|by)\b|open library)/.test(lower)) liveTool = "books";
   else if (/(research papers?|scientific papers?|openalex)/.test(lower)) liveTool = "research";
   else if (/(dictionary|definition of)/.test(lower)) liveTool = "dictionary";
