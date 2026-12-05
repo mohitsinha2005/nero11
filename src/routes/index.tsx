@@ -188,7 +188,7 @@ function Index() {
                 onClick={() => window.dispatchEvent(new Event("neuroroute:open-copilot"))}
                 className="rounded-full border border-primary/50 bg-primary/10 px-6 py-3 font-medium text-foreground backdrop-blur transition-colors hover:bg-primary/20"
               >
-                Neuro Copilot · Ctrl+K
+                Neron · Ctrl+K
               </button>
               <Link
                 to="/"

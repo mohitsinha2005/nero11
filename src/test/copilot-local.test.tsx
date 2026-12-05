@@ -11,7 +11,7 @@ import { Copilot } from "@/components/neuro/Copilot";
 
 async function ask(text: string) {
   render(<Copilot />);
-  fireEvent.click(screen.getByRole("button", { name: /Open Neuro Copilot/i }));
+  fireEvent.click(screen.getByRole("button", { name: /Open Neron/i }));
   await waitFor(() =>
     expect(screen.getByText(/Local mode: there is no language model/i)).toBeInTheDocument(),
   );

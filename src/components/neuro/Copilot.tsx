@@ -47,6 +47,8 @@ const LOCAL_NO_MODEL =
   "I'm running in local mode without a language model, so I can't answer that reliably. I can fetch live weather, air quality, exchange rates, crypto prices and Wikipedia facts, and answer topics covered by the built-in knowledge base. Add a Groq key on the server for general questions.";
 const LIVE_FAILED =
   "I couldn't fetch live data right now, so I won't guess. Please try again in a moment.";
+export const WELCOME =
+  "Welcome to NeuroRoute. I'm Neron. Let's start the conversation. Ask me anything.";
 const STARTERS = [
   "What is the weather in New Delhi?",
   "USD to INR exchange rate today",
@@ -96,6 +98,24 @@ export function Copilot() {
     }, lang);
   startRef.current = startListening;
 
+  // Opening greets by voice and, where the browser can listen, starts a spoken conversation.
+  const openRef = useRef(false);
+  openRef.current = open;
+  const openPanelRef = useRef<() => void>(() => undefined);
+  openPanelRef.current = () => {
+    setOpen(true);
+    if (msgsRef.current.length > 0) return;
+    setMsgs([{ id: ++idRef.current, role: "assistant", content: WELCOME }]);
+    if (supported) setConversation(true);
+    if (readAloud) {
+      try {
+        speak(WELCOME, voiceUri, rate);
+      } catch {
+        /* speech unavailable: the welcome text is already shown */
+      }
+    }
+  };
+
   useEffect(() => {
     if (!open || configured !== null) return;
     fetch("/api/route")
@@ -110,17 +130,20 @@ export function Copilot() {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((o) => !o);
+        if (openRef.current) {
+          stopSpeaking();
+          setOpen(false);
+        } else openPanelRef.current();
       }
     };
-    const onOpenEvent = () => setOpen(true);
+    const onOpenEvent = () => openPanelRef.current();
     window.addEventListener("keydown", onKey);
     window.addEventListener("neuroroute:open-copilot", onOpenEvent);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("neuroroute:open-copilot", onOpenEvent);
     };
-  }, []);
+  }, [stopSpeaking]);
 
   // Conversation mode: once the assistant finishes speaking, listen again automatically.
   useEffect(() => {
@@ -308,7 +331,7 @@ export function Copilot() {
     const text = safeMsgs
       .map(
         (m) =>
-          `${m.role === "user" ? "You" : "Neuro Copilot"}: ${m.content}${m.meta ? `\n  [${m.meta.engine.toUpperCase()} · ${m.meta.tier} · ${m.meta.route.join(" > ")} · ${Math.round(m.meta.latencyMs)} ms · $${m.meta.costUsd.toFixed(6)}]` : ""}`,
+          `${m.role === "user" ? "You" : "Neron"}: ${m.content}${m.meta ? `\n  [${m.meta.engine.toUpperCase()} · ${m.meta.tier} · ${m.meta.route.join(" > ")} · ${Math.round(m.meta.latencyMs)} ms · $${m.meta.costUsd.toFixed(6)}]` : ""}`,
       )
       .join("\n\n");
     void deliverReport(
@@ -331,14 +354,14 @@ export function Copilot() {
     return (
       <button
         type="button"
-        aria-label="Open Neuro Copilot"
-        title="Neuro Copilot (Ctrl+K)"
+        aria-label="Open Neron"
+        title="Neron (Ctrl+K)"
         aria-expanded={false}
-        onClick={() => setOpen(true)}
+        onClick={() => openPanelRef.current()}
         className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-gradient-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-glow transition-transform hover:scale-105"
       >
         <Sparkles className="size-4" />
-        <span>Neuro Copilot</span>
+        <span>Neron</span>
       </button>
     );
   }
@@ -346,7 +369,7 @@ export function Copilot() {
   return (
     <div
       role="dialog"
-      aria-label="Neuro Copilot"
+      aria-label="Neron"
       onKeyDown={(e) => {
         if (e.key === "Escape") setOpen(false);
       }}
@@ -355,7 +378,7 @@ export function Copilot() {
       <header className="flex items-center justify-between gap-2 border-b border-border/80 bg-background/60 p-3.5">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <p className="truncate text-sm font-semibold">Neuro Copilot</p>
+            <p className="truncate text-sm font-semibold">Neron</p>
             <span className="rounded-full border border-success/40 bg-success/10 px-2 py-0.5 font-mono text-[10px] font-medium text-success">
               $0 FREE
             </span>
@@ -379,7 +402,7 @@ export function Copilot() {
           )}
           <button
             type="button"
-            aria-label="Close Neuro Copilot"
+            aria-label="Close Neron"
             aria-expanded
             onClick={() => {
               stopSpeaking();
