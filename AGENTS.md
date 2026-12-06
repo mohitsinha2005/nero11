@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## NeuroRoute
+
 - Routing logic lives in pure TS at src/lib/neuroroute/engine.ts (no React/three); UI only renders its results. Why: testable, shared by landing benchmark and playground.
 - The playground and landing benchmark use the local simulation engine (no LLM). The real-model path is src/lib/neuroroute/real.ts, served by src/lib/real-relay.server.ts at /api/route (Groq, key server-side only, with timeouts, retries, rate limit, response cache and a daily spend cap). The Copilot uses it when GROQ_API_KEY is set and otherwise runs in an honest local mode that never invents answers. Why: keep simulated and measured numbers clearly separate.
 - Never present simulated figures as measured. Claims in the README come from docs/real-benchmark.md (measured) or are labelled simulation. Why: fabricated results are grounds for disqualification.

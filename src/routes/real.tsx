@@ -165,8 +165,8 @@ function RealPage() {
           <h1 className="text-3xl font-semibold tracking-tight">Real models, measured results</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
             The same request runs through the adaptive router and a fixed heavy pipeline (retrieve +
-            large model + verifier) on hosted open models. Latency, tokens and cost on this page
-            are measured, not simulated.
+            large model + verifier) on hosted open models. Latency, tokens and cost on this page are
+            measured, not simulated.
           </p>
         </header>
 

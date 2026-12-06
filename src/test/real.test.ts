@@ -65,13 +65,14 @@ function setup(script: (Response | Error)[]) {
 }
 
 describe("callModel reliability", () => {
-
   it("asks again in JSON mode when the provider rejects a tool-shaped reply", async () => {
     const bodies: Record<string, unknown>[] = [];
     const fetchImpl = vi.fn(async (_url: unknown, init?: RequestInit) => {
       bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
       if (bodies.length === 1)
-        return new Response(JSON.stringify({ error: { code: "tool_use_failed" } }), { status: 400 });
+        return new Response(JSON.stringify({ error: { code: "tool_use_failed" } }), {
+          status: 400,
+        });
       return new Response(
         JSON.stringify({
           choices: [{ message: { content: '{"answer":"ok","confidence":0.9}' } }],
