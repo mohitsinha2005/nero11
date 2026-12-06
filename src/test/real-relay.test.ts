@@ -52,6 +52,8 @@ describe("POST /api/route", () => {
 
   it("supports Gemini and OpenRouter free-tier keys without leaking keys", async () => {
     vi.stubEnv("GROQ_API_KEY", "");
+    vi.stubEnv("GEMINI_API_KEY", "");
+    vi.stubEnv("OPENROUTER_API_KEY", "");
     const gRes = await handleRealRequest(new Request("http://x/api/route"), {
       GEMINI_API_KEY: "gem-test-secret",
     });

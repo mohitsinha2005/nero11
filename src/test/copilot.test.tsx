@@ -86,9 +86,7 @@ describe("Voice Copilot", () => {
   it("toggles with Ctrl+K", async () => {
     render(<Copilot />);
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
-    await waitFor(() =>
-      expect(screen.getByRole("dialog", { name: /Neron/i })).toBeInTheDocument(),
-    );
+    await waitFor(() => expect(screen.getByRole("dialog", { name: /Neron/i })).toBeInTheDocument());
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
