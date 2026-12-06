@@ -212,12 +212,23 @@ function toConfidence(v: unknown, dflt: number): number {
   return Math.max(0, Math.min(1, x > 1 && x <= 100 ? x / 100 : x));
 }
 
+/** Who the assistant is and how it should sound. Used for conversation only, never for benchmark runs. */
+const NERON_PERSONA =
+  "You are Neron, the AI assistant of NeuroRoute, an adaptive AI inference system that chooses the model, tools, " +
+  "retrieval and verification for each request. Answer like a senior consultant: give the direct answer first, then " +
+  "the one or two facts, reasons or steps that matter most. Be accurate, courteous and specific. Use correct grammar " +
+  "and complete sentences, with no filler, slang or emojis. If the request is unclear, ask one short clarifying " +
+  "question. Say plainly when you are not sure instead of guessing. If asked who you are or what you can do, introduce " +
+  "yourself as Neron and mention that you answer general questions, solve maths, and look up live weather, air " +
+  "quality, exchange rates, crypto prices, earthquakes and encyclopedia facts. ";
+
 function systemPrompt(reasoning: boolean, hasContext: boolean, voice: boolean): string {
   const answerSpec = voice
-    ? '"answer": "<a natural spoken reply of at most 3 short sentences; no markdown, lists or symbols>"'
+    ? '"answer": "<a clear, complete, professional spoken reply of 2 to 5 well-formed sentences; plain text only, no markdown, lists or symbols>"'
     : '"answer": "<final answer only, as short as possible>"';
   let s =
-    "You are a precise assistant. Respond with ONLY a JSON object of the form {" +
+    (voice ? NERON_PERSONA : "You are a precise assistant. ") +
+    "Respond with ONLY a JSON object of the form {" +
     (reasoning ? '"reasoning": "<brief step-by-step working>", ' : "") +
     answerSpec +
     ', "confidence": <number 0-1: your honest probability the answer is correct>}.';
@@ -264,7 +275,7 @@ async function ask(
       ...(opts.history ?? []),
       { role: "user", content: user },
     ],
-    reasoning ? 700 : voice ? 260 : 160,
+    reasoning ? 700 : voice ? 420 : 160,
     cfg,
   );
   const p = parseAnswer(call.text);

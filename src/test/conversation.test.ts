@@ -31,6 +31,11 @@ describe("conversation helpers", () => {
       "Explain how a hash map handles collisions in detail",
     );
     expect(routingText("and in Mumbai?", [])).toBe("and in Mumbai?");
+    // A short question that stands on its own is not glued to the previous one.
+    expect(routingText("what is your name", history)).toBe("what is your name");
+    expect(routingText("what about Mumbai?", history)).toBe(
+      "What is the weather in Delhi? what about Mumbai?",
+    );
   });
 
   it("validates untrusted history", () => {

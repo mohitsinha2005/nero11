@@ -54,3 +54,4 @@ use the editor.
 - The intro flight (src/components/neuro/IntroScene.tsx) is lazy + ClientOnly and is not mounted under reduced motion. Why: three.js must not run during SSR, and the flight is pure motion.
 - Real-model ids, prices and per-model request extras (reasoning effort, token reserve for thinking) live only in `REAL_MODELS` in src/lib/neuroroute/real.ts. Why: Groq retires models, and reasoning models spend the output budget on thinking unless it is reserved.
 - `callModel` retries once in JSON mode when the provider rejects a reply with `tool_use_failed`. Why: gpt-oss models sometimes answer in a tool-call shape, which Groq returns as HTTP 400.
+- Neron's persona and tone live in `NERON_PERSONA` in src/lib/neuroroute/real.ts and apply only to conversation (`voice`) calls. Why: benchmark runs must keep the short, neutral prompt so measured numbers stay comparable.

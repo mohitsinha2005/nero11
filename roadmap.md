@@ -28,3 +28,7 @@
 # New opening screen
 
 - [x] Replace the opening tunnel flight with a calm 3D neural network that forms, fires signals and is entered.
+
+# Professional Neron
+
+- [x] Give Neron a professional persona and fuller answers; stop short new questions being glued to the previous one.

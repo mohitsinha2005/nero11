@@ -16,10 +16,17 @@ export function trimHistory(turns: ChatTurn[], maxTurns = MAX_HISTORY_TURNS): Ch
     .map((t) => ({ role: t.role, content: t.content.slice(0, MAX_TURN_CHARS) }));
 }
 
+/** A short question that stands on its own ("what is your name") rather than continuing the previous one. */
+const STANDALONE =
+  /^(?:hi|hello|hey|thanks|thank you|who|what|when|where|why|which|how|is|are|can|could|do|does|did|tell|explain|define|solve|calculate)\b/i;
+const CONTINUATION = /^(?:what|how) about\b/i;
+
 /** A very short follow-up ("and in Mumbai?") is routed using the previous user question as extra context. */
 export function routingText(query: string, history: ChatTurn[] = []): string {
-  const words = query.trim().split(/\s+/).filter(Boolean).length;
+  const trimmed = query.trim();
+  const words = trimmed.split(/\s+/).filter(Boolean).length;
   if (words >= 6) return query;
+  if (STANDALONE.test(trimmed) && !CONTINUATION.test(trimmed)) return query;
   const lastUser = [...history].reverse().find((t) => t.role === "user");
   return lastUser ? `${lastUser.content} ${query}` : query;
 }

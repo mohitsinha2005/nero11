@@ -258,6 +258,7 @@ describe("copilot features (mocked provider)", () => {
     const msgs = bodies[0]?.messages ?? [];
     expect(msgs.map((m) => m.role)).toEqual(["system", "user", "assistant", "user"]);
     expect(msgs[0]?.content).toContain("spoken");
+    expect(msgs[0]?.content).toContain("You are Neron");
     expect(msgs[1]?.content).toBe("Tell me about Delhi");
   });
 
