@@ -262,6 +262,19 @@ describe("copilot features (mocked provider)", () => {
     expect(msgs[1]?.content).toBe("Tell me about Delhi");
   });
 
+  it("answers with the live data itself when the model call fails", async () => {
+    const cfg: RealConfig = {
+      apiKey: "k",
+      maxRetries: 0,
+      sleep: async () => undefined,
+      fetchImpl: (async () => new Response("", { status: 400 })) as unknown as typeof fetch,
+      liveImpl: async () => "Live (Open-Meteo): Delhi, India — 31°C, Clear.",
+    };
+    const r = await runAdaptive("What is the weather in Delhi today?", cfg);
+    expect(r.answer).toBe("Live (Open-Meteo): Delhi, India — 31°C, Clear.");
+    expect(r.stopReason).toBe("tool");
+  });
+
   it("grounds live-data questions in a live tool instead of guessing", async () => {
     const { cfg, calls } = setup([completion("It is 31 degrees and clear in Delhi.", 0.95)]);
     const liveImpl = vi.fn(async () => "Live (Open-Meteo): Delhi, India — 31°C, Clear.");

@@ -231,7 +231,8 @@ function systemPrompt(reasoning: boolean, hasContext: boolean, voice: boolean): 
     "Respond with ONLY a JSON object of the form {" +
     (reasoning ? '"reasoning": "<brief step-by-step working>", ' : "") +
     answerSpec +
-    ', "confidence": <number 0-1: your honest probability the answer is correct>}.';
+    ', "confidence": <number 0-1: your honest probability the answer is correct>}.' +
+    " You have no tools and cannot browse: never call a tool or function, and answer only from this conversation.";
   if (reasoning) s += " Write the reasoning before the answer.";
   if (hasContext)
     s +=
@@ -578,6 +579,13 @@ export async function runAdaptive(
         }
       }
     } catch (e) {
+      // The live data was already fetched: report it as it is rather than failing the request.
+      if (attempts === 0 && liveUsed && context) {
+        answer = context.slice(context.indexOf("\n") + 1);
+        confidence = 1;
+        stop = "tool";
+        break;
+      }
       if (attempts === 0) throw e;
       stop = "error";
       break;

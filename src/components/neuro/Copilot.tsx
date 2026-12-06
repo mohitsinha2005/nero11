@@ -47,6 +47,7 @@ const LOCAL_NO_MODEL =
   "I'm running in local mode without a language model, so I can't answer that reliably. I can fetch live weather, air quality, exchange rates, crypto prices and Wikipedia facts, and answer topics covered by the built-in knowledge base. Add a Groq key on the server for general questions.";
 const LIVE_FAILED =
   "I couldn't fetch live data right now, so I won't guess. Please try again in a moment.";
+const SERVICE_DOWN = "I couldn't reach the AI service just now. Please try again in a moment.";
 export const WELCOME =
   "Welcome to NeuroRoute. I'm Neron. Let's start the conversation. Ask me anything.";
 const STARTERS = [
@@ -119,7 +120,7 @@ export function Copilot() {
   useEffect(() => {
     if (!open || configured !== null) return;
     fetch("/api/route")
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : {}))
       .then((j: { configured?: boolean }) => setConfigured(Boolean(j.configured)))
       .catch(() => setConfigured(false));
   }, [open, configured]);
@@ -199,11 +200,12 @@ export function Copilot() {
             headers: { "content-type": "application/json" },
             body: JSON.stringify({ query: text, history, mode: "adaptive", voice: true }),
           });
-          const j = (await res.json()) as {
+          // A proxy error page is not JSON; treat it as a failed request instead of crashing.
+          const j = (await res.json().catch(() => ({}))) as {
             adaptive?: (Omit<Meta, "engine"> & { answer: string }) | null;
             error?: string;
           };
-          if (!res.ok || !j.adaptive) throw new Error(j.error ?? `Request failed (${res.status})`);
+          if (!res.ok || !j.adaptive) throw new Error(j.error ?? SERVICE_DOWN);
           answer = scanInput(j.adaptive.answer, 10_000).clean;
           meta = { ...j.adaptive, engine: "cloud" };
         } else {

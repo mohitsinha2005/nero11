@@ -246,6 +246,7 @@ export async function handleRealRequest(request: Request, env?: unknown): Promis
     });
   } catch (e) {
     console.error("real route failed", e instanceof Error ? e.message : "unknown error");
-    return json({ error: "The model provider failed or timed out. Please try again." }, 502);
+    // Not 502/504: the hosting proxy swaps those for its own HTML page, which the app cannot read.
+    return json({ error: "The model provider failed or timed out. Please try again." }, 503);
   }
 }

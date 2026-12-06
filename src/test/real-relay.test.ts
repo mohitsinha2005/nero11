@@ -124,7 +124,7 @@ describe("POST /api/route", () => {
     expect(statuses.slice(6)).toContain(429);
   });
 
-  it("returns 502 without leaking details when the provider fails", async () => {
+  it("returns 503 without leaking details when the provider fails", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => new Response("", { status: 401 })),
@@ -133,7 +133,7 @@ describe("POST /api/route", () => {
       post({ query: "What is the capital of France?", mode: "adaptive" }),
       ENV,
     );
-    expect(res.status).toBe(502);
+    expect(res.status).toBe(503);
     expect(await res.text()).not.toContain("secret-test-key");
   });
 

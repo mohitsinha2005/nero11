@@ -63,8 +63,10 @@ export async function geocode(city: string): Promise<Place> {
       longitude: number;
       timezone?: string;
     }[];
-  }>(`https://geocoding-api.open-meteo.com/v1/search?count=1&name=${encodeURIComponent(city)}`);
-  const p = g.results?.[0];
+  }>(`https://geocoding-api.open-meteo.com/v1/search?count=5&name=${encodeURIComponent(city)}`);
+  // The top hit can be a differently named place (an alias); prefer one that carries the asked name.
+  const wanted = city.trim().toLowerCase();
+  const p = g.results?.find((r) => r.name.toLowerCase() === wanted) ?? g.results?.[0];
   if (!p) throw new Error(`City "${city}" not found`);
   return {
     name: p.name,
