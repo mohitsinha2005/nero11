@@ -24,3 +24,7 @@
 - [x] Replace the 3D top scene and 3D background with a clean diagram and a still backdrop; calmer colours.
 - [x] Connect the Groq key and switch to models the key can use.
 - [ ] Run the real benchmark so the Real models and Impact pages show measured numbers (when the user wants it; uses the Groq free quota).
+
+# New opening screen
+
+- [x] Replace the opening tunnel flight with a calm 3D neural network that forms, fires signals and is entered.
